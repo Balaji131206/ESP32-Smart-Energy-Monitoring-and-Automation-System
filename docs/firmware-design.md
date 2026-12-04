@@ -4,23 +4,26 @@
 
 The ESP32 firmware uses a modular C++ design under `firmware/esp32-controller/src/` with non-blocking `millis()`-based scheduling so that Wi-Fi reconnection or HTTP timeouts never freeze safety or monitoring tasks.
 
-### Implemented Modules (Milestone 2)
+### Implemented Modules (Milestones 2–3)
 
 1. **`AppController` (`src/app/app_controller.h`, `src/app/app_controller.cpp`)**
-   - Initializes Serial (`115200` baud) and all subsystems.
-   - Coordinates the non-blocking `loop()` execution.
-   - Logs periodic application and Wi-Fi status every `5000 ms`.
+   - Initializes `RelayManager` **first** to guarantee safe OFF states at boot.
+   - Coordinates non-blocking `loop()` execution (`1000 ms` sensor sampling, `5000 ms` telemetry generation, continuous Wi-Fi state updates).
 
 2. **`WifiManager` (`src/communication/wifi_manager.h`, `src/communication/wifi_manager.cpp`)**
    - Manages local Wi-Fi STA connectivity without internet dependency.
-   - Non-blocking state machine:
-     - `kUninitialized` -> `kConnecting` -> `kConnected`
-     - On connection timeout (`15000 ms`) or link loss -> `kWaitingReconnect` (`10000 ms`) -> `kConnecting`
-   - Exposes `isConnected()`, `ipAddress()`, `rssi()`, and `stateName()`.
-   - Never uses blocking `delay()` loops during reconnection.
+   - Non-blocking state machine: `kUninitialized` -> `kConnecting` -> `kConnected` -> `kWaitingReconnect`.
 
-### Configuration
+3. **`RelayManager` (`src/control/relay_manager.h`, `src/control/relay_manager.cpp`)**
+   - Controls 4 relay channels (`relay_1`..`relay_4`) with configurable polarity (`kRelayActiveLow`).
+   - Pre-loads the OFF logic level before setting `OUTPUT` mode to prevent startup glitches.
+   - Tracks `commanded_state` separately from `feedback_available` (`false`) and `actual_state` (`null`).
 
-- `include/app_config.h`: Timing constants, device ID (`ESP32_001`), and conditional inclusion of `wifi_secrets.h` (falling back to `wifi_secrets.example.h` for clean builds without committed credentials).
-- `include/wifi_secrets.example.h`: Template for local Wi-Fi SSID and password.
-- `include/wifi_secrets.h`: Private local credentials (excluded from Git via `.gitignore`).
+4. **`SimulatedSensorManager` (`src/sensors/simulated_sensor_manager.h`, `src/sensors/simulated_sensor_manager.cpp`)**
+   - Generates deterministic smooth load profiles for 6 circuits (`circuit_1`..`circuit_6`).
+   - Computes estimated power (`voltage * current`), consistent totals, and elapsed-time energy integration (`kWh`).
+
+5. **`TelemetryManager` (`src/services/telemetry_manager.h`, `src/services/telemetry_manager.cpp`)**
+   - Generates unique `reading_id` values (`<boot_id>-<seq>`).
+   - Configures SNTP on Wi-Fi connection and tracks `ts_valid` honestly (`ts: null` when unsynced).
+   - Serializes the Phase 1 JSON payload using `ArduinoJson` v7.

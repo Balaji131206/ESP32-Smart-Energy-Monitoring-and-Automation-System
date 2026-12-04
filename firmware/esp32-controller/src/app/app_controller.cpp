@@ -1,48 +1,74 @@
 #include "app/app_controller.h"
 
 #include "app_config.h"
+#include "pin_config.h"
 
 AppController::AppController()
-    : wifi_manager_(WIFI_SSID,
+    : relay_manager_(pin_config::kRelayPins, pin_config::kRelayActiveLow),
+      telemetry_manager_(app_config::kDeviceId, app_config::kSchemaVersion),
+      wifi_manager_(WIFI_SSID,
                     WIFI_PASSWORD,
                     app_config::kWifiConnectTimeoutMs,
                     app_config::kWifiReconnectIntervalMs) {}
 
 void AppController::begin() {
+    // Establish safe relay OFF state immediately on startup.
+    relay_manager_.begin();
+
     Serial.begin(app_config::kSerialBaud);
     delay(200);
 
     Serial.println();
     Serial.println(F("=========================================="));
     Serial.println(F("ESP32 Smart Energy Monitoring System"));
-    Serial.println(F("Phase 1 - Milestone 2: Wi-Fi & App Controller"));
+    Serial.println(F("Phase 1 - Milestone 3: Sensors, Relays & JSON"));
     Serial.printf("Device ID: %s\n", app_config::kDeviceId);
     Serial.println(F("=========================================="));
 
+    const uint32_t now_ms = millis();
+    sensor_manager_.begin(now_ms);
+    telemetry_manager_.begin();
     wifi_manager_.begin();
+
+    last_sensor_update_ms_ = now_ms;
+    last_telemetry_ms_ = now_ms;
 }
 
 void AppController::loop() {
     const uint32_t now_ms = millis();
+
     wifi_manager_.update(now_ms);
-    logStatus(now_ms);
+    const bool wifi_connected = wifi_manager_.isConnected();
+    if (wifi_connected && !was_wifi_connected_) {
+        telemetry_manager_.onWifiConnected();
+    }
+    was_wifi_connected_ = wifi_connected;
+
+    if (now_ms - last_sensor_update_ms_ >= app_config::kSensorSampleIntervalMs) {
+        last_sensor_update_ms_ = now_ms;
+        sensor_manager_.update(now_ms);
+    }
+
+    handleTelemetry(now_ms);
 }
 
-void AppController::logStatus(uint32_t now_ms) {
-    if (now_ms - last_status_log_ms_ < app_config::kStatusLogIntervalMs) {
+void AppController::handleTelemetry(uint32_t now_ms) {
+    if (now_ms - last_telemetry_ms_ < app_config::kTelemetryIntervalMs) {
         return;
     }
-    last_status_log_ms_ = now_ms;
+    last_telemetry_ms_ = now_ms;
 
-    if (wifi_manager_.isConnected()) {
-        Serial.printf("[STATUS] uptime_ms=%lu wifi=%s ip=%s rssi=%ld dBm\n",
-                      static_cast<unsigned long>(now_ms),
+    // Ensure energy is integrated up to the exact telemetry instant.
+    sensor_manager_.update(now_ms);
+    last_sensor_update_ms_ = now_ms;
+
+    String json_payload;
+    if (telemetry_manager_.buildTelemetryJson(
+            sensor_manager_.snapshot(), relay_manager_, json_payload)) {
+        Serial.printf("[TELEMETRY] wifi=%s payload=%s\n",
                       wifi_manager_.stateName(),
-                      wifi_manager_.ipAddress().c_str(),
-                      static_cast<long>(wifi_manager_.rssi()));
+                      json_payload.c_str());
     } else {
-        Serial.printf("[STATUS] uptime_ms=%lu wifi=%s (offline-safe)\n",
-                      static_cast<unsigned long>(now_ms),
-                      wifi_manager_.stateName());
+        Serial.println(F("[TELEMETRY] Error: JSON serialization failed"));
     }
 }
