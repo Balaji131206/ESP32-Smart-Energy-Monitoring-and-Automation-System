@@ -27,3 +27,9 @@ The ESP32 firmware uses a modular C++ design under `firmware/esp32-controller/sr
    - Generates unique `reading_id` values (`<boot_id>-<seq>`).
    - Configures SNTP on Wi-Fi connection and tracks `ts_valid` honestly (`ts: null` when unsynced).
    - Serializes the Phase 1 JSON payload using `ArduinoJson` v7.
+
+6. **`HttpTelemetryClient` (`src/communication/http_telemetry_client.h`, `src/communication/http_telemetry_client.cpp`)**
+   - Sends `POST` requests with `Content-Type: application/json` to `TELEMETRY_ENDPOINT_URL`.
+   - Enforces connect (`2000 ms`) and response (`3000 ms`) timeouts.
+   - Only marks a reading as `acknowledged` on HTTP `2xx` responses.
+   - Applies a `15000 ms` backoff after `3` consecutive failures to prevent unlimited rapid retries.

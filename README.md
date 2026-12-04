@@ -37,6 +37,24 @@ cd C:\Projects\smart-energy-monitor\firmware\esp32-controller
 & "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe" run
 ```
 
+## Temporary HTTP Receiver (Phase 1 Testing)
+
+Start the temporary Python receiver on your Windows 11 laptop:
+
+```powershell
+cd C:\Projects\smart-energy-monitor
+python scripts/telemetry_receiver.py --host 0.0.0.0 --port 8000
+```
+
+Set `TELEMETRY_ENDPOINT_URL` in `firmware/esp32-controller/include/wifi_secrets.h` to `http://<LAPTOP_LAN_IP>:8000/api/telemetry` (do not use `localhost`).
+
+## Automated Phase 1 Tests
+
+```powershell
+cd C:\Projects\smart-energy-monitor
+python -m unittest discover -s tests/phase1 -v
+```
+
 ## Upload & Serial Monitor (when ESP32 is connected on COM3)
 
 `platformio.ini` is pre-configured with `upload_port = COM3` and `monitor_port = COM3`:
