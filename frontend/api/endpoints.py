@@ -1,0 +1,13 @@
+"""FastAPI endpoint paths (never connect directly to PostgreSQL)."""
+
+HEALTH = "/api/health"
+DEVICES = "/api/devices"
+DEVICE_DETAIL = "/api/devices/{device_id}"
+READINGS = "/api/readings"
+READINGS_LATEST = "/api/readings/latest"
+READING_DETAIL = "/api/readings/{reading_id}"
+CIRCUITS = "/api/circuits"
+CIRCUIT_READINGS = "/api/circuits/{circuit_id}/readings"
+RELAYS = "/api/relays"
+RELAY_HISTORY = "/api/relays/{relay_id}/history"
+ALERTS = "/api/alerts"

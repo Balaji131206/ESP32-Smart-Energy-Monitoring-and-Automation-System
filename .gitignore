@@ -19,6 +19,7 @@ wifi_secrets.h
 **/include/wifi_secrets.h
 .env
 *.env
+.dashboard_settings.json
 
 # Python
 __pycache__/

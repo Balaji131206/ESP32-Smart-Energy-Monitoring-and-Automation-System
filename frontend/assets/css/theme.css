@@ -1,0 +1,67 @@
+:root {
+  /* Warm Editorial Light Palette */
+  --bg-main: #faf8f5;
+  --bg-secondary: #f2efe9;
+  --bg-card: #ffffff;
+  --bg-subtle: #f7f4ee;
+
+  --text-primary: #242220;
+  --text-secondary: #6e6a64;
+  --text-muted: #948f88;
+
+  --accent-peach: #f5d5c6;
+  --accent-peach-soft: #fbeae2;
+  --accent-terracotta: #c47a5a;
+  --accent-brown: #7d5a44;
+
+  --status-success: #4e7d5e;
+  --status-success-bg: #ebf3ee;
+  --status-warning: #c98a3a;
+  --status-warning-bg: #faf1e4;
+  --status-critical: #b54a4a;
+  --status-critical-bg: #f8ebeb;
+  --status-neutral: #7b766f;
+  --status-neutral-bg: #efece6;
+
+  --border-subtle: #eae5dc;
+  --border-hover: #d8cfc2;
+
+  --shadow-card: 0 2px 10px rgba(36, 34, 32, 0.035);
+  --shadow-card-hover: 0 10px 24px rgba(36, 34, 32, 0.07);
+  --shadow-drawer: -12px 0 36px rgba(36, 34, 32, 0.12);
+
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+
+  --sidebar-width: 248px;
+  --sidebar-collapsed-width: 78px;
+  --topbar-height: 72px;
+
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.editorial-heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.mono-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
