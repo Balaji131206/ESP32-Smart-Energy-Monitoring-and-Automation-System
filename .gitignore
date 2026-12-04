@@ -1,0 +1,36 @@
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Build artifacts
+build/
+*.bin
+*.elf
+*.map
+*.o
+*.d
+sdkconfig
+sdkconfig.old
+
+# Private Wi-Fi / Secrets
+secrets.h
+wifi_secrets.h
+**/include/wifi_secrets.h
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
