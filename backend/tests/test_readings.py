@@ -17,7 +17,7 @@ def test_latest_and_detail_reading(api_client: TestClient) -> None:
     assert latest.status_code == 200
     data = latest.json()
     assert data["reading_id"] == "r-000002"
-    assert len(data["circuits"]) == 6
+    assert len(data["circuits"]) == 2
     assert len(data["relays"]) == 4
 
     by_id = api_client.get("/api/readings/r-000001?device_id=ESP32_001")

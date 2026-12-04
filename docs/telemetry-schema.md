@@ -27,16 +27,12 @@
   "ts_valid": true,
   "mode": "simulated",
   "voltage": 230.0,
-  "total_current": 5.4,
-  "total_power": 1242.0,
-  "energy_kwh": 0.001725,
+  "total_current": 4.45,
+  "total_power": 982.56,
+  "energy_kwh": 0.001365,
   "circuits": [
     { "id": "circuit_1", "current": 2.5, "power": 575.0, "valid": true },
-    { "id": "circuit_2", "current": 0.8, "power": 184.0, "valid": true },
-    { "id": "circuit_3", "current": 0.6, "power": 138.0, "valid": true },
-    { "id": "circuit_4", "current": 0.5, "power": 115.0, "valid": true },
-    { "id": "circuit_5", "current": 0.7, "power": 161.0, "valid": true },
-    { "id": "circuit_6", "current": 0.3, "power": 69.0, "valid": true }
+    { "id": "circuit_2", "current": 0.8, "power": 184.0, "valid": true }
   ],
   "relays": [
     { "id": "relay_1", "commanded_state": false, "feedback_available": false, "actual_state": null },

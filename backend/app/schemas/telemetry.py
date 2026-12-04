@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
 
-EXPECTED_CIRCUIT_IDS = {f"circuit_{i}" for i in range(1, 7)}
+EXPECTED_CIRCUIT_IDS = {"circuit_1", "circuit_2"}
 EXPECTED_RELAY_IDS = {f"relay_{i}" for i in range(1, 5)}
 
 
@@ -64,7 +64,7 @@ class TelemetryIn(BaseModel):
     total_current: float
     total_power: float
     energy_kwh: float
-    circuits: list[CircuitTelemetryIn] = Field(..., min_length=6, max_length=6)
+    circuits: list[CircuitTelemetryIn] = Field(..., min_length=2, max_length=2)
     relays: list[RelayTelemetryIn] = Field(..., min_length=4, max_length=4)
 
     @field_validator("voltage", "total_current", "total_power", "energy_kwh", mode="before")
@@ -78,9 +78,9 @@ class TelemetryIn(BaseModel):
             raise ValueError("ts must be provided when ts_valid is true")
 
         circuit_ids = [c.id for c in self.circuits]
-        if len(set(circuit_ids)) != 6 or set(circuit_ids) != EXPECTED_CIRCUIT_IDS:
+        if len(set(circuit_ids)) != 2 or set(circuit_ids) != EXPECTED_CIRCUIT_IDS:
             raise ValueError(
-                "circuits must contain exactly circuit_1 through circuit_6 with no duplicates"
+                "circuits must contain exactly circuit_1 and circuit_2 with no duplicates"
             )
 
         relay_ids = [r.id for r in self.relays]

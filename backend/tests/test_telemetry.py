@@ -29,9 +29,13 @@ def test_valid_telemetry_persists_all_records(
 
     assert db_session.scalar(select(func.count(Device.id))) == 1
     assert db_session.scalar(select(func.count(Reading.id))) == 1
-    assert db_session.scalar(select(func.count(Circuit.id))) == 6
-    assert db_session.scalar(select(func.count(CircuitReading.id))) == 6
+    assert db_session.scalar(select(func.count(Circuit.id))) == 2
+    assert db_session.scalar(select(func.count(CircuitReading.id))) == 2
     assert db_session.scalar(select(func.count(RelayState.id))) == 4
+
+    reading = db_session.scalar(select(Reading).where(Reading.reading_id == "boot1-000001"))
+    assert reading is not None
+    assert float(reading.total_power) == 982.56
 
 
 def test_null_timestamp_accepted_when_ts_valid_false(
@@ -61,7 +65,7 @@ def test_duplicate_telemetry_is_idempotent(
     assert res2.json()["status"] == "duplicate"
 
     assert db_session.scalar(select(func.count(Reading.id))) == 1
-    assert db_session.scalar(select(func.count(CircuitReading.id))) == 6
+    assert db_session.scalar(select(func.count(CircuitReading.id))) == 2
     assert db_session.scalar(select(func.count(RelayState.id))) == 4
 
 
@@ -79,7 +83,7 @@ def test_conflicting_duplicate_reading_id_returns_409(
 
     reading = db_session.scalar(select(Reading).where(Reading.reading_id == "boot1-000004"))
     assert reading is not None
-    assert float(reading.total_power) == 1242.0
+    assert float(reading.total_power) == 982.56
 
 
 def test_transaction_rollback_leaves_no_partial_rows(

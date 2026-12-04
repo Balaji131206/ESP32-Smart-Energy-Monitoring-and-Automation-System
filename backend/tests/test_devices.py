@@ -25,12 +25,12 @@ def test_get_unknown_device_returns_404(api_client: TestClient) -> None:
     assert res.status_code == 404
 
 
-def test_list_circuits_returns_six(api_client: TestClient) -> None:
+def test_list_circuits_returns_two(api_client: TestClient) -> None:
     res = api_client.post("/api/telemetry", json=make_valid_telemetry("dev-000002"))
     assert res.status_code == 201
 
     circuits_res = api_client.get("/api/circuits?device_id=ESP32_001")
     assert circuits_res.status_code == 200
     circuits = circuits_res.json()
-    assert len(circuits) == 6
-    assert [c["circuit_id"] for c in circuits] == [f"circuit_{i}" for i in range(1, 7)]
+    assert len(circuits) == 2
+    assert [c["circuit_id"] for c in circuits] == ["circuit_1", "circuit_2"]

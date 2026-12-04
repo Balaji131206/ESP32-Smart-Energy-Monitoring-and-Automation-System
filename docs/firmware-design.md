@@ -20,8 +20,8 @@ The ESP32 firmware uses a modular C++ design under `firmware/esp32-controller/sr
    - Tracks `commanded_state` separately from `feedback_available` (`false`) and `actual_state` (`null`).
 
 4. **`SimulatedSensorManager` (`src/sensors/simulated_sensor_manager.h`, `src/sensors/simulated_sensor_manager.cpp`)**
-   - Generates deterministic smooth load profiles for 6 circuits (`circuit_1`..`circuit_6`).
-   - Computes estimated power (`voltage * current`), consistent totals, and elapsed-time energy integration (`kWh`).
+   - Generates deterministic smooth load profiles for 2 CT channels (`circuit_1`, `circuit_2`).
+   - Computes per-channel estimated power (`voltage * current`), separate overall PZEM-004T v3.0 totals (`voltage`, `total_current`, `total_power`), and elapsed-time energy integration (`kWh`).
 
 5. **`TelemetryManager` (`src/services/telemetry_manager.h`, `src/services/telemetry_manager.cpp`)**
    - Generates unique `reading_id` values (`<boot_id>-<seq>`).

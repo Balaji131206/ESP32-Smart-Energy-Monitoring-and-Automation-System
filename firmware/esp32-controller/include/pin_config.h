@@ -14,7 +14,7 @@
 namespace pin_config {
 
 constexpr size_t kRelayCount = 4;
-constexpr size_t kCircuitCount = 6;
+constexpr size_t kCircuitCount = 2;
 
 // Relay output GPIOs (general-purpose, non-boot-strapping, non-flash)
 constexpr std::array<uint8_t, kRelayCount> kRelayPins = {18, 19, 23, 25};
@@ -28,9 +28,8 @@ constexpr bool kRelayActiveLow = true;
 constexpr uint8_t kReservedPzemRxPin = 16;
 constexpr uint8_t kReservedPzemTxPin = 17;
 
-// Reserved ADC1 pins for future 6x SCT-013 CT channels (Phase 2+)
+// Reserved ADC1 pins for future 2x SCT-013 CT channels (Phase 2+)
 // Note: ADC1 works concurrently with Wi-Fi; ADC2 cannot be used with Wi-Fi.
-constexpr std::array<uint8_t, kCircuitCount> kReservedCtAdc1Pins = {
-    32, 33, 34, 35, 36, 39};
+constexpr std::array<uint8_t, kCircuitCount> kReservedCtAdc1Pins = {32, 33};
 
 }  // namespace pin_config

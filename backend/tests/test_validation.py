@@ -15,16 +15,12 @@ def make_valid_telemetry(reading_id: str = "4a7f12c0-000001") -> dict:
         "ts_valid": True,
         "mode": "simulated",
         "voltage": 230.0,
-        "total_current": 5.4,
-        "total_power": 1242.0,
-        "energy_kwh": 0.001725,
+        "total_current": 4.45,
+        "total_power": 982.56,
+        "energy_kwh": 0.001365,
         "circuits": [
             {"id": "circuit_1", "current": 2.5, "power": 575.0, "valid": True},
             {"id": "circuit_2", "current": 0.8, "power": 184.0, "valid": True},
-            {"id": "circuit_3", "current": 0.6, "power": 138.0, "valid": True},
-            {"id": "circuit_4", "current": 0.5, "power": 115.0, "valid": True},
-            {"id": "circuit_5", "current": 0.7, "power": 161.0, "valid": True},
-            {"id": "circuit_6", "current": 0.3, "power": 69.0, "valid": True},
         ],
         "relays": [
             {"id": "relay_1", "commanded_state": False, "feedback_available": False, "actual_state": None},
@@ -51,9 +47,26 @@ def test_missing_required_field_returns_422(api_client: TestClient) -> None:
     assert res.status_code == 422
 
 
-def test_incorrect_circuit_count_returns_422(api_client: TestClient) -> None:
+def test_one_circuit_rejected_returns_422(api_client: TestClient) -> None:
     payload = make_valid_telemetry()
     payload["circuits"].pop()
+    res = api_client.post("/api/telemetry", json=payload)
+    assert res.status_code == 422
+
+
+def test_three_circuits_rejected_returns_422(api_client: TestClient) -> None:
+    payload = make_valid_telemetry()
+    payload["circuits"].append({"id": "circuit_3", "current": 0.6, "power": 138.0, "valid": True})
+    res = api_client.post("/api/telemetry", json=payload)
+    assert res.status_code == 422
+
+
+def test_six_circuits_rejected_returns_422(api_client: TestClient) -> None:
+    payload = make_valid_telemetry()
+    for idx in range(3, 7):
+        payload["circuits"].append(
+            {"id": f"circuit_{idx}", "current": 0.5, "power": 115.0, "valid": True}
+        )
     res = api_client.post("/api/telemetry", json=payload)
     assert res.status_code == 422
 

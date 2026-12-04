@@ -11,7 +11,7 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
-EXPECTED_CIRCUITS = 6
+EXPECTED_CIRCUITS = 2
 EXPECTED_RELAYS = 4
 
 

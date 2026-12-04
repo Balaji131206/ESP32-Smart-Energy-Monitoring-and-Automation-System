@@ -31,15 +31,11 @@
 | `UART2 RX` | `16` | Requires 3.3V/5V level-compatible interface |
 | `UART2 TX` | `17` | Requires 3.3V/5V level-compatible interface |
 
-### 3. Reserved for Future 6× SCT-013 CT Sensors (Phase 2+)
+### 3. Reserved for Future 2× SCT-013 CT Sensors (Phase 2+)
 
 | Channel | Provisional ADC1 GPIO | Notes |
 | --- | --- | --- |
 | `circuit_1` | `32` | ADC1_CH4 (requires burden resistor + DC bias conditioning) |
 | `circuit_2` | `33` | ADC1_CH5 (requires burden resistor + DC bias conditioning) |
-| `circuit_3` | `34` | ADC1_CH6 (input-only, ADC1) |
-| `circuit_4` | `35` | ADC1_CH7 (input-only, ADC1) |
-| `circuit_5` | `36` | ADC1_CH0 / VP (input-only, ADC1) |
-| `circuit_6` | `39` | ADC1_CH3 / VN (input-only, ADC1) |
 
 > **Safety Warning:** Never connect an SCT-013 sensor directly to ESP32 ADC pins without proper burden resistor sizing (if voltage-output/current-output type) and 1.65V DC bias + clamping protection.

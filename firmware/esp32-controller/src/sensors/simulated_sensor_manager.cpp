@@ -7,6 +7,10 @@ namespace {
 constexpr double kNominalVoltageV = 230.0;
 constexpr double kWattSecondsPerKwh = 3600000.0;
 constexpr double kTwoPi = 6.283185307179586;
+// Simulated unmonitored mains load + power factor for overall PZEM-004T v3.0
+// so total PZEM power is distinct from the sum of the two CT channels.
+constexpr double kOtherMainsCurrentA = 1.15;
+constexpr double kSimulatedPowerFactor = 0.96;
 
 struct CircuitProfile {
     const char* id;
@@ -19,10 +23,6 @@ struct CircuitProfile {
 constexpr std::array<CircuitProfile, pin_config::kCircuitCount> kProfiles = {{
     {"circuit_1", 2.50, 0.35, 60.0, 0.0},
     {"circuit_2", 0.80, 0.15, 45.0, 1.0},
-    {"circuit_3", 0.60, 0.10, 90.0, 2.1},
-    {"circuit_4", 0.50, 0.12, 75.0, 3.2},
-    {"circuit_5", 0.70, 0.18, 50.0, 4.1},
-    {"circuit_6", 0.30, 0.08, 120.0, 5.0},
 }};
 
 double roundTo(double value, int decimals) {
@@ -37,7 +37,7 @@ void SimulatedSensorManager::begin(uint32_t now_ms) {
     snapshot_.energy_kwh = 0.0;
     initialized_ = true;
     update(now_ms);
-    Serial.println(F("[SENSORS] SimulatedSensorManager initialized (6 circuits)"));
+    Serial.println(F("[SENSORS] SimulatedSensorManager initialized (2 CT channels + PZEM overall)"));
 }
 
 void SimulatedSensorManager::update(uint32_t now_ms) {
@@ -52,8 +52,7 @@ void SimulatedSensorManager::update(uint32_t now_ms) {
     const double voltage =
         roundTo(kNominalVoltageV + 1.5 * std::sin(kTwoPi * time_s / 120.0), 2);
 
-    double total_current = 0.0;
-    double total_power = 0.0;
+    double ct_current_sum = 0.0;
 
     for (size_t i = 0; i < kProfiles.size(); ++i) {
         const auto& p = kProfiles[i];
@@ -70,13 +69,17 @@ void SimulatedSensorManager::update(uint32_t now_ms) {
             true,
         };
 
-        total_current += current;
-        total_power += est_power;
+        ct_current_sum += current;
     }
 
+    // Overall PZEM-004T v3.0 readings (independent whole-system load)
+    const double total_current = roundTo(ct_current_sum + kOtherMainsCurrentA, 3);
+    const double total_power =
+        roundTo(voltage * total_current * kSimulatedPowerFactor, 2);
+
     snapshot_.voltage_v = voltage;
-    snapshot_.total_current_a = roundTo(total_current, 3);
-    snapshot_.total_power_w = roundTo(total_power, 2);
+    snapshot_.total_current_a = total_current;
+    snapshot_.total_power_w = total_power;
 
     // Energy increment (kWh) = Power (W) * elapsed_s / 3,600,000
     if (elapsed_ms > 0) {
