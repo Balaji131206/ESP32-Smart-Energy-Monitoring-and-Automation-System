@@ -24,7 +24,13 @@ smart-energy-monitor/
 - Git
 - PlatformIO Core (installed in `%USERPROFILE%\.platformio\penv`)
 
-## Milestone 1 — Build Commands (Windows PowerShell)
+## Wi-Fi Configuration (Local Network Only)
+
+1. Copy `firmware/esp32-controller/include/wifi_secrets.example.h` to `firmware/esp32-controller/include/wifi_secrets.h`.
+2. Set your local router `WIFI_SSID` and `WIFI_PASSWORD` inside `wifi_secrets.h`.
+3. `wifi_secrets.h` is excluded from Git via `.gitignore`. If omitted, the firmware still compiles using placeholder values from `wifi_secrets.example.h`.
+
+## Build Commands (Windows PowerShell)
 
 ```powershell
 cd C:\Projects\smart-energy-monitor\firmware\esp32-controller
