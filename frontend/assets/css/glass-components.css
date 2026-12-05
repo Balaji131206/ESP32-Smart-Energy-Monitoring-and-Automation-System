@@ -64,6 +64,8 @@
 }
 
 .glass-panel {
+  position: relative;
+  overflow: hidden;
   background: var(--glass-bg);
   backdrop-filter: blur(22px) saturate(150%);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
@@ -71,11 +73,33 @@
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-glass);
   padding: 22px 24px;
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+  transition: transform var(--motion-hover) var(--ease-glass),
+              box-shadow var(--motion-hover) var(--ease-glass),
+              border-color var(--motion-hover) var(--ease-glass),
+              background-color var(--motion-hover) var(--ease-glass);
+}
+
+.glass-panel.interactive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.07) 48%,
+    transparent 75%
+  );
+  transform: translateX(-110%);
+  transition: transform 650ms var(--ease-glass);
+  pointer-events: none;
+}
+
+.glass-panel.interactive:hover::after {
+  transform: translateX(110%);
 }
 
 .glass-panel.interactive:hover {
-  transform: translateY(-3px);
+  transform: translateY(-3px) scale(1.008);
   background: var(--glass-bg-elevated);
   box-shadow: var(--shadow-glass-hover);
   border-color: var(--glass-border-hover);
@@ -181,6 +205,16 @@
   border: 1px solid var(--glass-border) !important;
   color: var(--text-primary) !important;
   border-radius: 12px !important;
+  animation: dropdownFadeDown var(--motion-fast) var(--ease-glass);
+}
+
+.modal-content {
+  background: rgba(24, 27, 34, 0.86) !important;
+  backdrop-filter: blur(26px) saturate(160%);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 24px !important;
+  color: var(--text-primary) !important;
+  animation: modalScaleIn var(--motion-modal) var(--ease-glass);
 }
 
 .nav-tabs {

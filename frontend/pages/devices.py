@@ -36,7 +36,7 @@ def render_devices(
             md=6,
             children=[
                 html.Div(
-                    className="glass-panel interactive h-100",
+                    className=f"glass-panel interactive h-100 stagger-item stagger-{min(idx, 6)}",
                     children=[
                         html.Span(sub, style={"fontSize": "0.75rem", "fontWeight": "600", "color": "var(--accent-teal)"}),
                         html.H3(title, className="glass-heading mt-1 mb-2", style={"fontSize": "1.25rem"}),
@@ -46,7 +46,7 @@ def render_devices(
                 )
             ],
         )
-        for title, sub, detail1, detail2 in hardware_cards
+        for idx, (title, sub, detail1, detail2) in enumerate(hardware_cards)
     ]
 
     return html.Div(

@@ -1,7 +1,42 @@
-@keyframes pageFadeSlideIn {
+@keyframes pageBlurSlideIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes cardStaggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dropdownFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
   }
   to {
     opacity: 1;
@@ -20,10 +55,32 @@
   }
 }
 
+@keyframes toastFadeOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
 @keyframes alertSlideIn {
   from {
     opacity: 0;
     transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes accordionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
   }
   to {
     opacity: 1;
@@ -51,16 +108,54 @@
   }
 }
 
-.page-transition-wrap {
-  animation: pageFadeSlideIn 250ms cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes metricValueHighlight {
+  0% {
+    color: var(--accent-teal);
+    text-shadow: 0 0 14px rgba(79, 209, 197, 0.45);
+    transform: scale(1.03);
+  }
+  100% {
+    color: var(--text-primary);
+    text-shadow: none;
+    transform: scale(1);
+  }
 }
 
+.page-transition-wrap {
+  animation: pageBlurSlideIn var(--motion-page) var(--ease-glass) both;
+}
+
+.stagger-item {
+  animation: cardStaggerIn var(--motion-enter) var(--ease-glass) both;
+}
+
+.stagger-0 { animation-delay: 0ms; }
+.stagger-1 { animation-delay: calc(var(--motion-stagger) * 1); }
+.stagger-2 { animation-delay: calc(var(--motion-stagger) * 2); }
+.stagger-3 { animation-delay: calc(var(--motion-stagger) * 3); }
+.stagger-4 { animation-delay: calc(var(--motion-stagger) * 4); }
+.stagger-5 { animation-delay: calc(var(--motion-stagger) * 5); }
+.stagger-6 { animation-delay: calc(var(--motion-stagger) * 6); }
+
 .alert-row-enter {
-  animation: alertSlideIn 220ms ease-out;
+  animation: alertSlideIn var(--motion-hover) var(--ease-glass) both;
 }
 
 .fresh-pulse-dot {
   animation: freshPulse 2.4s ease-in-out infinite;
+}
+
+.metric-updated {
+  display: inline-block;
+  animation: metricValueHighlight 550ms var(--ease-glass);
+}
+
+.toast-item.closing {
+  animation: toastFadeOut 240ms ease forwards;
+}
+
+details[open] > *:not(summary) {
+  animation: accordionReveal var(--motion-hover) var(--ease-glass);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -68,6 +163,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

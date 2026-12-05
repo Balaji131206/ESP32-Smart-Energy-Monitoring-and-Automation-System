@@ -217,6 +217,12 @@ def create_app() -> Dash:
 
         base_url = (settings_data or {}).get("backend_url", "http://127.0.0.1:8000")
         client = BackendApiClient(base_url=base_url)
+        is_route_change = callback_context.triggered_id in (None, "url")
+
+        def _wrap(node: Any) -> Any:
+            if not is_route_change and hasattr(node, "className"):
+                node.className = ""
+            return node
 
         if path == "/":
             r_res = fetch_readings(client, limit=25)
@@ -231,7 +237,7 @@ def create_app() -> Dash:
                 ct2_readings=c2_res.data if c2_res.ok and isinstance(c2_res.data, list) else [],
                 alerts=a_res.data if a_res.ok and isinstance(a_res.data, list) else [],
             )
-            return content, title, breadcrumb, nav_classes
+            return _wrap(content), title, breadcrumb, nav_classes
 
         if path == "/live":
             r_res = fetch_readings(client, limit=25)
@@ -240,7 +246,7 @@ def create_app() -> Dash:
                 settings_data=settings_data or {},
                 recent_readings=(r_res.data or {}).get("items", []) if r_res.ok else [],
             )
-            return content, title, breadcrumb, nav_classes
+            return _wrap(content), title, breadcrumb, nav_classes
 
         if path == "/analytics":
             r_res = fetch_readings(client, limit=100)
@@ -252,7 +258,7 @@ def create_app() -> Dash:
                 ct2_readings=c2_res.data if c2_res.ok and isinstance(c2_res.data, list) else [],
                 settings_data=settings_data or {},
             )
-            return content, title, breadcrumb, nav_classes
+            return _wrap(content), title, breadcrumb, nav_classes
 
         if path == "/relays":
             rel_res = fetch_relays(client)
@@ -262,22 +268,22 @@ def create_app() -> Dash:
                 rid = f"relay_{i}"
                 h_res = fetch_relay_history(client, rid, limit=5)
                 histories[rid] = h_res.data if h_res.ok and isinstance(h_res.data, list) else []
-            return render_relay_control(relays, histories), title, breadcrumb, nav_classes
+            return _wrap(render_relay_control(relays, histories)), title, breadcrumb, nav_classes
 
         if path == "/automation":
-            return render_automation(), title, breadcrumb, nav_classes
+            return _wrap(render_automation()), title, breadcrumb, nav_classes
 
         if path == "/alerts":
             a_res = fetch_alerts(client, limit=50)
             alerts = a_res.data if a_res.ok and isinstance(a_res.data, list) else []
-            return render_alerts(alerts), title, breadcrumb, nav_classes
+            return _wrap(render_alerts(alerts)), title, breadcrumb, nav_classes
 
         if path == "/devices":
             d_res = fetch_devices(client)
             devices = d_res.data if d_res.ok and isinstance(d_res.data, list) else []
-            return render_devices(devices, telemetry_state or {}, settings_data or {}), title, breadcrumb, nav_classes
+            return _wrap(render_devices(devices, telemetry_state or {}, settings_data or {})), title, breadcrumb, nav_classes
 
-        return render_settings(settings_data or {}, health_data or {}), title, breadcrumb, nav_classes
+        return _wrap(render_settings(settings_data or {}, health_data or {})), title, breadcrumb, nav_classes
 
     @app.callback(
         Output("detail-drawer-store", "data"),

@@ -7,8 +7,9 @@ from typing import Any
 import plotly.graph_objects as go
 
 
-def _base_layout(title: str, y_title: str) -> dict[str, Any]:
+def _base_layout(title: str, y_title: str, ui_rev: str = "chart") -> dict[str, Any]:
     return {
+        "uirevision": ui_rev,
         "title": {
             "text": title,
             "font": {"family": "Inter, sans-serif", "size": 17, "color": "rgba(255, 255, 255, 0.94)"},
@@ -74,7 +75,7 @@ def build_pzem_power_chart(readings: list[dict[str, Any]], title: str = "Overall
             )
         ]
     )
-    fig.update_layout(**_base_layout(title, "Watts (W)"))
+    fig.update_layout(**_base_layout(title, "Watts (W)", ui_rev="pzem-power"))
     return fig
 
 
@@ -112,7 +113,7 @@ def build_ct_comparison_chart(
                 line={"color": "rgba(255, 255, 255, 0.78)", "width": 2.3, "dash": "dot"},
             )
         )
-    fig.update_layout(**_base_layout(title, "Estimated Watts (W)"))
+    fig.update_layout(**_base_layout(title, "Estimated Watts (W)", ui_rev="ct-compare"))
     return fig
 
 
@@ -146,7 +147,7 @@ def build_voltage_current_chart(readings: list[dict[str, Any]]) -> go.Figure:
             yaxis="y2",
         )
     )
-    layout = _base_layout("PZEM Voltage (V) & Total Current (A)", "Voltage (V)")
+    layout = _base_layout("PZEM Voltage (V) & Total Current (A)", "Voltage (V)", ui_rev="voltage-current")
     layout["yaxis2"] = {
         "title": "Current (A)",
         "overlaying": "y",

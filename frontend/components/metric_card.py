@@ -10,6 +10,9 @@ def build_metric_card(
     subtitle: str = "",
     accent: str = "teal",
     icon_class: str = "bi bi-lightning",
+    stagger_idx: int | None = None,
+    metric_key: str | None = None,
+    is_fresh: bool = False,
 ) -> html.Div:
     badge_bg = {
         "teal": "var(--accent-teal-soft)",
@@ -27,8 +30,17 @@ def build_metric_card(
         "neutral": "var(--text-secondary)",
     }.get(accent, "var(--accent-teal)")
 
+    panel_cls = "glass-panel interactive h-100"
+    if stagger_idx is not None:
+        panel_cls += f" stagger-item stagger-{min(stagger_idx, 6)}"
+
+    value_props: dict[str, str] = {}
+    if metric_key:
+        value_props["data-metric-key"] = metric_key
+        value_props["data-fresh"] = "true" if is_fresh else "false"
+
     return html.Div(
-        className="glass-panel interactive h-100",
+        className=panel_cls,
         children=[
             html.Div(
                 className="d-flex align-items-center justify-content-between mb-3",
@@ -69,6 +81,7 @@ def build_metric_card(
                             "color": "var(--text-primary)",
                             "lineHeight": "1.15",
                         },
+                        **value_props,
                     ),
                     html.Span(
                         unit,

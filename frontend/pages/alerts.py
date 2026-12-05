@@ -75,9 +75,9 @@ def render_alerts(alerts: list[dict[str, Any]]) -> html.Div:
             dbc.Row(
                 className="g-3 mb-4",
                 children=[
-                    dbc.Col(build_metric_card("Total Alerts", str(total), "", "Recorded events", "neutral"), xs=12, md=4),
-                    dbc.Col(build_metric_card("Critical", str(critical), "", "High severity", "terracotta"), xs=12, md=4),
-                    dbc.Col(build_metric_card("Warnings", str(warning), "", "Attention needed", "peach"), xs=12, md=4),
+                    dbc.Col(build_metric_card("Total Alerts", str(total), "", "Recorded events", "neutral", stagger_idx=0), xs=12, md=4),
+                    dbc.Col(build_metric_card("Critical", str(critical), "", "High severity", "terracotta", stagger_idx=1), xs=12, md=4),
+                    dbc.Col(build_metric_card("Warnings", str(warning), "", "Attention needed", "peach", stagger_idx=2), xs=12, md=4),
                 ],
             ),
             *timeline,

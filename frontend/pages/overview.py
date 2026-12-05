@@ -130,11 +130,11 @@ def render_overview(
             dbc.Row(
                 className="g-3 mb-4",
                 children=[
-                    dbc.Col(build_metric_card("Mains Voltage", voltage_str, "V" if reading else "", "PZEM-004T v3.0", "peach", "bi bi-lightning-charge"), xs=12, sm=6, lg=4, xl=2),
-                    dbc.Col(build_metric_card("Total Current", current_str, "A" if reading else "", "Whole-system load", "terracotta", "bi bi-speedometer2"), xs=12, sm=6, lg=4, xl=2),
-                    dbc.Col(build_metric_card("Total Power", power_str, "W" if reading else "", "Measured active power", "peach", "bi bi-plug"), xs=12, sm=6, lg=4, xl=3),
-                    dbc.Col(build_metric_card("Total Energy", energy_str, "kWh" if reading else "", "Accumulated PZEM", "success", "bi bi-battery-charging"), xs=12, sm=6, lg=6, xl=3),
-                    dbc.Col(build_metric_card("Estimated Cost", cost_str, "", f"Est. at {currency}{tariff}/kWh" if tariff is not None else "Set tariff in Settings", "neutral", "bi bi-receipt"), xs=12, sm=12, lg=6, xl=2),
+                    dbc.Col(build_metric_card("Mains Voltage", voltage_str, "V" if reading else "", "PZEM-004T v3.0", "peach", "bi bi-lightning-charge", stagger_idx=0, metric_key="ov-voltage", is_fresh=(freshness == "fresh")), xs=12, sm=6, lg=4, xl=2),
+                    dbc.Col(build_metric_card("Total Current", current_str, "A" if reading else "", "Whole-system load", "terracotta", "bi bi-speedometer2", stagger_idx=1, metric_key="ov-current", is_fresh=(freshness == "fresh")), xs=12, sm=6, lg=4, xl=2),
+                    dbc.Col(build_metric_card("Total Power", power_str, "W" if reading else "", "Measured active power", "peach", "bi bi-plug", stagger_idx=2, metric_key="ov-power", is_fresh=(freshness == "fresh")), xs=12, sm=6, lg=4, xl=3),
+                    dbc.Col(build_metric_card("Total Energy", energy_str, "kWh" if reading else "", "Accumulated PZEM", "success", "bi bi-battery-charging", stagger_idx=3, metric_key="ov-energy", is_fresh=(freshness == "fresh")), xs=12, sm=6, lg=6, xl=3),
+                    dbc.Col(build_metric_card("Estimated Cost", cost_str, "", f"Est. at {currency}{tariff}/kWh" if tariff is not None else "Set tariff in Settings", "neutral", "bi bi-receipt", stagger_idx=4), xs=12, sm=12, lg=6, xl=2),
                 ],
             ),
             html.H3("Monitored Devices (2 CT Channels)", className="glass-heading mb-3", style={"fontSize": "1.2rem"}),

@@ -70,10 +70,10 @@ def render_analytics(
             dbc.Row(
                 className="g-3 mb-4",
                 children=[
-                    dbc.Col(build_metric_card("Peak PZEM Power", peak_str, "W" if has_data else "", "Observed max", "terracotta"), xs=12, sm=6, xl=3),
-                    dbc.Col(build_metric_card("Average PZEM Power", avg_str, "W" if has_data else "", "Observed mean", "peach"), xs=12, sm=6, xl=3),
-                    dbc.Col(build_metric_card("Energy Span", energy_str, "kWh" if has_data else "", "Stored reading delta", "success"), xs=12, sm=6, xl=3),
-                    dbc.Col(build_metric_card("Estimated Cost", cost_str, "", f"Est. at {currency}{tariff}/kWh" if tariff is not None else "Set tariff in Settings", "neutral"), xs=12, sm=6, xl=3),
+                    dbc.Col(build_metric_card("Peak PZEM Power", peak_str, "W" if has_data else "", "Observed max", "terracotta", stagger_idx=0), xs=12, sm=6, xl=3),
+                    dbc.Col(build_metric_card("Average PZEM Power", avg_str, "W" if has_data else "", "Observed mean", "peach", stagger_idx=1), xs=12, sm=6, xl=3),
+                    dbc.Col(build_metric_card("Energy Span", energy_str, "kWh" if has_data else "", "Stored reading delta", "success", stagger_idx=2), xs=12, sm=6, xl=3),
+                    dbc.Col(build_metric_card("Estimated Cost", cost_str, "", f"Est. at {currency}{tariff}/kWh" if tariff is not None else "Set tariff in Settings", "neutral", stagger_idx=3), xs=12, sm=6, xl=3),
                 ],
             ),
             dbc.Row(

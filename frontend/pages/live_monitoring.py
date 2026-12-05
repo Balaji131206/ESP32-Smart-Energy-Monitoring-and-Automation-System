@@ -98,10 +98,10 @@ def render_live_monitoring(
             dbc.Row(
                 className="g-3 mb-4",
                 children=[
-                    dbc.Col(build_metric_card("Voltage", f"{float(reading['voltage']):.1f}" if reading else "Unavailable", "V" if reading else "", "PZEM-004T v3.0", "peach"), xs=12, sm=6, xl=3),
-                    dbc.Col(build_metric_card("Total Current", f"{float(reading['total_current']):.3f}" if reading else "Unavailable", "A" if reading else "", "Overall mains", "terracotta"), xs=12, sm=6, xl=3),
-                    dbc.Col(build_metric_card("Total Power", f"{float(reading['total_power']):.1f}" if reading else "Unavailable", "W" if reading else "", "Measured active power", "peach"), xs=12, sm=6, xl=3),
-                    dbc.Col(build_metric_card("Energy", f"{float(reading['energy_kwh']):.5f}" if reading else "Unavailable", "kWh" if reading else "", "Accumulated", "success"), xs=12, sm=6, xl=3),
+                    dbc.Col(build_metric_card("Voltage", f"{float(reading['voltage']):.1f}" if reading else "Unavailable", "V" if reading else "", "PZEM-004T v3.0", "peach", stagger_idx=0, metric_key="live-voltage", is_fresh=(freshness == "fresh")), xs=12, sm=6, xl=3),
+                    dbc.Col(build_metric_card("Total Current", f"{float(reading['total_current']):.3f}" if reading else "Unavailable", "A" if reading else "", "Overall mains", "terracotta", stagger_idx=1, metric_key="live-current", is_fresh=(freshness == "fresh")), xs=12, sm=6, xl=3),
+                    dbc.Col(build_metric_card("Total Power", f"{float(reading['total_power']):.1f}" if reading else "Unavailable", "W" if reading else "", "Measured active power", "peach", stagger_idx=2, metric_key="live-power", is_fresh=(freshness == "fresh")), xs=12, sm=6, xl=3),
+                    dbc.Col(build_metric_card("Energy", f"{float(reading['energy_kwh']):.5f}" if reading else "Unavailable", "kWh" if reading else "", "Accumulated", "success", stagger_idx=3, metric_key="live-energy", is_fresh=(freshness == "fresh")), xs=12, sm=6, xl=3),
                 ],
             ),
             html.H3("Active CT Channels (2)", className="glass-heading mb-3", style={"fontSize": "1.2rem"}),
