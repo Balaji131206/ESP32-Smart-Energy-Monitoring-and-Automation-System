@@ -24,7 +24,7 @@ def render_alerts(alerts: list[dict[str, Any]]) -> html.Div:
     timeline = (
         [
             html.Div(
-                className="editorial-card mb-3 alert-row-enter",
+                className="glass-panel mb-3 alert-row-enter",
                 children=[
                     html.Div(
                         className="d-flex flex-wrap justify-content-between align-items-center gap-2",
@@ -53,10 +53,10 @@ def render_alerts(alerts: list[dict[str, Any]]) -> html.Div:
         if alerts
         else [
             html.Div(
-                className="editorial-card text-center py-5",
+                className="glass-panel text-center py-5",
                 children=[
                     html.I(className="bi bi-check-circle", style={"fontSize": "2rem", "color": "var(--status-success)"}),
-                    html.H3("No Alerts", className="editorial-heading mt-2 mb-1"),
+                    html.H3("No Alerts", className="glass-heading mt-2 mb-1"),
                     html.P("No alerts have been recorded by the backend.", className="mb-0", style={"color": "var(--text-muted)"}),
                 ],
             )
@@ -66,7 +66,7 @@ def render_alerts(alerts: list[dict[str, Any]]) -> html.Div:
     return html.Div(
         className="page-transition-wrap",
         children=[
-            html.H2("Alerts", className="editorial-heading mb-1", style={"fontSize": "2.2rem"}),
+            html.H2("Alerts", className="glass-heading mb-1", style={"fontSize": "2rem"}),
             html.P(
                 "System, PZEM, CT channel, and relay alerts from the FastAPI backend.",
                 className="mb-4",

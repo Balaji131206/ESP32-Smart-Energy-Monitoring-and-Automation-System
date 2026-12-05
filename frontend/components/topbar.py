@@ -49,8 +49,8 @@ def build_topbar(
                             html.H1(
                                 title,
                                 id="topbar-title",
-                                className="editorial-heading mb-0",
-                                style={"fontSize": "1.65rem", "lineHeight": "1.15"},
+                                className="glass-heading mb-0",
+                                style={"fontSize": "1.55rem", "lineHeight": "1.15"},
                             ),
                         ]
                     ),

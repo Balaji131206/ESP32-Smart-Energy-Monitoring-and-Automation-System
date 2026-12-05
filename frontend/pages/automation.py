@@ -16,16 +16,16 @@ def render_automation() -> html.Div:
             md=6,
             children=[
                 html.Div(
-                    className="editorial-card h-100",
+                    className="glass-panel h-100",
                     children=[
                         html.Div(
                             className="d-flex justify-content-between align-items-center mb-2",
                             children=[
-                                html.Span(kind, style={"fontSize": "0.75rem", "fontWeight": "600", "color": "var(--accent-terracotta)"}),
+                                html.Span(kind, style={"fontSize": "0.75rem", "fontWeight": "600", "color": "var(--accent-teal)"}),
                                 html.Span("Coming in Phase 5", className="status-pill neutral"),
                             ],
                         ),
-                        html.H3(title, className="editorial-heading mb-2", style={"fontSize": "1.35rem"}),
+                        html.H3(title, className="glass-heading mb-2", style={"fontSize": "1.25rem"}),
                         html.P(desc, className="mb-0", style={"color": "var(--text-secondary)", "fontSize": "0.9rem"}),
                     ],
                 )
@@ -42,7 +42,7 @@ def render_automation() -> html.Div:
                 children=[
                     html.Div(
                         [
-                            html.H2("Automation", className="editorial-heading mb-1", style={"fontSize": "2.2rem"}),
+                            html.H2("Automation", className="glass-heading mb-1", style={"fontSize": "2rem"}),
                             html.P(
                                 "Automation rule and schedule layout preview. No rules are active or executed in Phase 3.",
                                 className="mb-0",

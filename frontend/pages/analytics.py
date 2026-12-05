@@ -55,7 +55,7 @@ def render_analytics(
                 children=[
                     html.Div(
                         [
-                            html.H2("Analytics", className="editorial-heading mb-1", style={"fontSize": "2.2rem"}),
+                            html.H2("Analytics", className="glass-heading mb-1", style={"fontSize": "2rem"}),
                             html.P(
                                 "Historical PZEM trends and Device 1 vs Device 2 comparison derived strictly from stored readings.",
                                 className="mb-0",
@@ -81,7 +81,7 @@ def render_analytics(
                 children=[
                     dbc.Col(
                         html.Div(
-                            className="editorial-card",
+                            className="glass-panel",
                             children=[dcc.Graph(figure=build_pzem_power_chart(readings, "Historical PZEM Power (W)"), config={"displayModeBar": False})],
                         ),
                         xs=12,
@@ -89,7 +89,7 @@ def render_analytics(
                     ),
                     dbc.Col(
                         html.Div(
-                            className="editorial-card",
+                            className="glass-panel",
                             children=[dcc.Graph(figure=build_ct_comparison_chart(ct1_readings, ct2_readings, d1_name, d2_name, "Device 1 vs Device 2 (Estimated W)"), config={"displayModeBar": False})],
                         ),
                         xs=12,

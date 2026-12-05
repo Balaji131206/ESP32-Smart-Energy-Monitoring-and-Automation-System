@@ -1,4 +1,4 @@
-"""CT channel device card component (strictly 2 active CT channels)."""
+"""CT channel glass card component (strictly 2 active CT channels)."""
 
 from typing import Any
 
@@ -39,13 +39,13 @@ def build_ct_device_card(
                                 "fontSize": "0.72rem",
                                 "fontWeight": "600",
                                 "letterSpacing": "0.06em",
-                                "color": "var(--accent-terracotta)",
+                                "color": "var(--accent-teal)",
                             },
                         ),
                         html.H3(
                             display_name,
-                            className="editorial-heading mb-0 mt-1",
-                            style={"fontSize": "1.45rem"},
+                            className="glass-heading mb-0 mt-1",
+                            style={"fontSize": "1.3rem"},
                         ),
                     ]
                 ),
@@ -90,10 +90,10 @@ def build_ct_device_card(
         ),
         html.Div(
             className="mt-3 pt-2 border-top d-flex justify-content-between align-items-center",
-            style={"borderColor": "var(--border-subtle)", "fontSize": "0.76rem", "color": "var(--text-muted)"},
+            style={"borderColor": "rgba(255, 255, 255, 0.12)", "fontSize": "0.76rem", "color": "var(--text-muted)"},
             children=[
                 html.Span("SCT-013 CT Clamp (Estimated = V × I)"),
-                html.Span("Inspect →", style={"color": "var(--accent-terracotta)", "fontWeight": "600"})
+                html.Span("Inspect →", style={"color": "var(--accent-teal)", "fontWeight": "600"})
                 if clickable_id
                 else None,
             ],
@@ -110,11 +110,11 @@ def build_ct_device_card(
                         style={"fontSize": "0.8rem", "color": "var(--text-secondary)", "cursor": "pointer"},
                     ),
                     html.Div(
-                        className="mt-2 p-2 rounded",
-                        style={"background": "var(--bg-subtle)", "fontSize": "0.8rem"},
+                        className="mt-2 p-3 glass-subpanel",
+                        style={"fontSize": "0.8rem"},
                         children=[
                             html.Div(f"Channel ID: {circuit_id}"),
-                            html.Div(f"Sensor: SCT-013 Current Transformer"),
+                            html.Div("Sensor: SCT-013 Current Transformer"),
                             html.Div(f"Measurement valid: {valid}"),
                         ],
                     ),
@@ -122,7 +122,7 @@ def build_ct_device_card(
             )
         )
 
-    kwargs: dict[str, Any] = {"className": "editorial-card interactive h-100"}
+    kwargs: dict[str, Any] = {"className": "glass-panel interactive h-100"}
     if clickable_id:
         kwargs["id"] = clickable_id
         kwargs["n_clicks"] = 0

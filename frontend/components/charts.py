@@ -1,4 +1,4 @@
-"""Editorial Plotly chart builders (warm brown, terracotta, and peach palette)."""
+"""Translucent glassmorphism Plotly chart builders (refined teal & warm-white palette)."""
 
 from __future__ import annotations
 
@@ -9,15 +9,30 @@ import plotly.graph_objects as go
 
 def _base_layout(title: str, y_title: str) -> dict[str, Any]:
     return {
-        "title": {"text": title, "font": {"family": "Instrument Serif, Georgia, serif", "size": 20, "color": "#242220"}},
+        "title": {
+            "text": title,
+            "font": {"family": "Inter, sans-serif", "size": 17, "color": "rgba(255, 255, 255, 0.94)"},
+        },
         "paper_bgcolor": "rgba(0,0,0,0)",
         "plot_bgcolor": "rgba(0,0,0,0)",
-        "font": {"family": "Plus Jakarta Sans, sans-serif", "color": "#6E6A64", "size": 12},
-        "margin": {"l": 48, "r": 20, "t": 46, "b": 40},
-        "xaxis": {"gridcolor": "#F2EFE9", "zeroline": False},
-        "yaxis": {"title": y_title, "gridcolor": "#F2EFE9", "zeroline": False},
-        "legend": {"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1},
+        "font": {"family": "Inter, sans-serif", "color": "rgba(255, 255, 255, 0.72)", "size": 12},
+        "margin": {"l": 48, "r": 20, "t": 48, "b": 40},
+        "xaxis": {"gridcolor": "rgba(255, 255, 255, 0.09)", "zeroline": False},
+        "yaxis": {"title": y_title, "gridcolor": "rgba(255, 255, 255, 0.09)", "zeroline": False},
+        "legend": {
+            "orientation": "h",
+            "yanchor": "bottom",
+            "y": 1.02,
+            "xanchor": "right",
+            "x": 1,
+            "font": {"color": "rgba(255, 255, 255, 0.80)"},
+        },
         "hovermode": "x unified",
+        "hoverlabel": {
+            "bgcolor": "rgba(22, 25, 32, 0.90)",
+            "bordercolor": "rgba(79, 209, 197, 0.45)",
+            "font": {"color": "#FFFFFF"},
+        },
         "transition": {"duration": 260, "easing": "cubic-in-out"},
     }
 
@@ -32,7 +47,7 @@ def build_empty_chart(title: str, message: str = "No telemetry readings availabl
         x=0.5,
         y=0.5,
         showarrow=False,
-        font={"size": 13, "color": "#948F88"},
+        font={"size": 13, "color": "rgba(255, 255, 255, 0.52)"},
     )
     return fig
 
@@ -52,10 +67,10 @@ def build_pzem_power_chart(readings: list[dict[str, Any]], title: str = "Overall
                 y=ys,
                 name="PZEM Total Power (W)",
                 mode="lines+markers",
-                line={"color": "#7D5A44", "width": 2.5, "shape": "spline"},
-                marker={"size": 5, "color": "#C47A5A"},
+                line={"color": "#4FD1C5", "width": 2.5, "shape": "spline"},
+                marker={"size": 5, "color": "#FFFFFF"},
                 fill="tozeroy",
-                fillcolor="rgba(245, 213, 198, 0.35)",
+                fillcolor="rgba(79, 209, 197, 0.16)",
             )
         ]
     )
@@ -84,7 +99,7 @@ def build_ct_comparison_chart(
                 y=[float(r["power"]) for r in c1_ord],
                 name=f"{device_1_name} (Est. W)",
                 mode="lines",
-                line={"color": "#C47A5A", "width": 2.3},
+                line={"color": "#4FD1C5", "width": 2.3},
             )
         )
     if c2_ord:
@@ -94,7 +109,7 @@ def build_ct_comparison_chart(
                 y=[float(r["power"]) for r in c2_ord],
                 name=f"{device_2_name} (Est. W)",
                 mode="lines",
-                line={"color": "#7D5A44", "width": 2.3, "dash": "dot"},
+                line={"color": "rgba(255, 255, 255, 0.78)", "width": 2.3, "dash": "dot"},
             )
         )
     fig.update_layout(**_base_layout(title, "Estimated Watts (W)"))
@@ -117,7 +132,7 @@ def build_voltage_current_chart(readings: list[dict[str, Any]]) -> go.Figure:
             y=volts,
             name="Voltage (V)",
             mode="lines",
-            line={"color": "#7D5A44", "width": 2.2},
+            line={"color": "rgba(255, 255, 255, 0.85)", "width": 2.2},
             yaxis="y",
         )
     )
@@ -127,7 +142,7 @@ def build_voltage_current_chart(readings: list[dict[str, Any]]) -> go.Figure:
             y=amps,
             name="Total Current (A)",
             mode="lines",
-            line={"color": "#C47A5A", "width": 2.2},
+            line={"color": "#4FD1C5", "width": 2.2},
             yaxis="y2",
         )
     )

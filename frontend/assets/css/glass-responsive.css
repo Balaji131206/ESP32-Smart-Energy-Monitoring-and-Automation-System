@@ -3,8 +3,8 @@
 }
 
 @media (max-width: 1199px) {
-  .app-content {
-    padding: 22px;
+  .app-main {
+    padding: 16px 18px 24px 6px;
   }
 }
 
@@ -18,7 +18,10 @@
   }
 
   .app-sidebar {
-    transform: translateX(-100%);
+    top: 12px;
+    bottom: 12px;
+    left: 12px;
+    transform: translateX(calc(-100% - 24px));
     width: var(--sidebar-width) !important;
   }
 
@@ -29,14 +32,13 @@
   .app-main,
   .app-shell.sidebar-collapsed .app-main {
     margin-left: 0;
+    padding: 14px;
   }
 
   .app-topbar {
+    top: 12px;
     padding: 12px 16px;
-  }
-
-  .app-content {
-    padding: 16px;
+    margin-bottom: 18px;
   }
 
   .topbar-meta-group {

@@ -80,7 +80,7 @@ def render_live_monitoring(
                 children=[
                     html.Div(
                         [
-                            html.H2("Live Monitoring", className="editorial-heading mb-1", style={"fontSize": "2.2rem"}),
+                            html.H2("Live Monitoring", className="glass-heading mb-1", style={"fontSize": "2rem"}),
                             html.P(
                                 "Auto-refreshing every 5 seconds without full-page reloads.",
                                 className="mb-0",
@@ -94,7 +94,7 @@ def render_live_monitoring(
                     ),
                 ],
             ),
-            html.H3("Overall PZEM-004T v3.0 Live", className="editorial-heading mb-3", style={"fontSize": "1.35rem"}),
+            html.H3("Overall PZEM-004T v3.0 Live", className="glass-heading mb-3", style={"fontSize": "1.2rem"}),
             dbc.Row(
                 className="g-3 mb-4",
                 children=[
@@ -104,7 +104,7 @@ def render_live_monitoring(
                     dbc.Col(build_metric_card("Energy", f"{float(reading['energy_kwh']):.5f}" if reading else "Unavailable", "kWh" if reading else "", "Accumulated", "success"), xs=12, sm=6, xl=3),
                 ],
             ),
-            html.H3("Active CT Channels (2)", className="editorial-heading mb-3", style={"fontSize": "1.35rem"}),
+            html.H3("Active CT Channels (2)", className="glass-heading mb-3", style={"fontSize": "1.2rem"}),
             dbc.Row(
                 className="g-4 mb-4",
                 children=[
@@ -115,14 +115,14 @@ def render_live_monitoring(
             dbc.Row(
                 className="g-4 mb-4",
                 children=[
-                    dbc.Col(html.Div(className="editorial-card", children=[dcc.Graph(figure=build_pzem_power_chart(recent_readings, "Live PZEM Power (W)"), config={"displayModeBar": False})]), xs=12, lg=6),
-                    dbc.Col(html.Div(className="editorial-card", children=[dcc.Graph(figure=build_voltage_current_chart(recent_readings), config={"displayModeBar": False})]), xs=12, lg=6),
+                    dbc.Col(html.Div(className="glass-panel", children=[dcc.Graph(figure=build_pzem_power_chart(recent_readings, "Live PZEM Power (W)"), config={"displayModeBar": False})]), xs=12, lg=6),
+                    dbc.Col(html.Div(className="glass-panel", children=[dcc.Graph(figure=build_voltage_current_chart(recent_readings), config={"displayModeBar": False})]), xs=12, lg=6),
                 ],
             ),
             html.Div(
-                className="editorial-card",
+                className="glass-panel",
                 children=[
-                    html.H3("Latest Readings", className="editorial-heading mb-3", style={"fontSize": "1.35rem"}),
+                    html.H3("Latest Readings", className="glass-heading mb-3", style={"fontSize": "1.2rem"}),
                     table_block,
                 ],
             ),

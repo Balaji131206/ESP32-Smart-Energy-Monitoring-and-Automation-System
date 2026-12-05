@@ -27,7 +27,7 @@ def render_relay_control(
         history_rows = [
             html.Div(
                 className="d-flex justify-content-between py-1 border-bottom mono-value",
-                style={"borderColor": "var(--border-subtle)", "fontSize": "0.78rem"},
+                style={"borderColor": "rgba(255, 255, 255, 0.12)", "fontSize": "0.78rem"},
                 children=[
                     html.Span(h.get("received_at", "")[:19].replace("T", " ")),
                     html.Span(f"Cmd: {'ON' if h.get('commanded_state') else 'OFF'}"),
@@ -65,7 +65,7 @@ def render_relay_control(
                 children=[
                     html.Div(
                         [
-                            html.H2("Relay Control", className="editorial-heading mb-1", style={"fontSize": "2.2rem"}),
+                            html.H2("Relay Control", className="glass-heading mb-1", style={"fontSize": "2rem"}),
                             html.P(
                                 "Four independent 5V relay outputs. Monitoring-only in Phase 3; actual state shows Unknown without physical feedback.",
                                 className="mb-0",

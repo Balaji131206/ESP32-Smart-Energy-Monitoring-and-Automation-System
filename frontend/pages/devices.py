@@ -36,10 +36,10 @@ def render_devices(
             md=6,
             children=[
                 html.Div(
-                    className="editorial-card interactive h-100",
+                    className="glass-panel interactive h-100",
                     children=[
-                        html.Span(sub, style={"fontSize": "0.75rem", "fontWeight": "600", "color": "var(--accent-terracotta)"}),
-                        html.H3(title, className="editorial-heading mt-1 mb-2", style={"fontSize": "1.35rem"}),
+                        html.Span(sub, style={"fontSize": "0.75rem", "fontWeight": "600", "color": "var(--accent-teal)"}),
+                        html.H3(title, className="glass-heading mt-1 mb-2", style={"fontSize": "1.25rem"}),
                         html.Div(detail1, className="mono-value", style={"fontSize": "0.84rem"}),
                         html.Div(detail2, className="mt-1", style={"fontSize": "0.82rem", "color": "var(--text-secondary)"}),
                     ],
@@ -52,7 +52,7 @@ def render_devices(
     return html.Div(
         className="page-transition-wrap",
         children=[
-            html.H2("Devices & Hardware", className="editorial-heading mb-1", style={"fontSize": "2.2rem"}),
+            html.H2("Devices & Hardware", className="glass-heading mb-1", style={"fontSize": "2rem"}),
             html.P(
                 "Registered hardware inventory: 1 ESP32, 2 active CT clamps, 1 PZEM-004T v3.0, and 4 relays.",
                 className="mb-4",

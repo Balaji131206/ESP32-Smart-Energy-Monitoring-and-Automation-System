@@ -12,7 +12,7 @@ def render_settings(settings_data: dict[str, Any], health: dict[str, Any]) -> ht
     return html.Div(
         className="page-transition-wrap",
         children=[
-            html.H2("Settings", className="editorial-heading mb-1", style={"fontSize": "2.2rem"}),
+            html.H2("Settings", className="glass-heading mb-1", style={"fontSize": "2rem"}),
             html.P(
                 "Configure FastAPI endpoint, 2-CT display names, refresh cadence, and electricity tariff.",
                 className="mb-4",
@@ -26,9 +26,9 @@ def render_settings(settings_data: dict[str, Any], health: dict[str, Any]) -> ht
                         lg=7,
                         children=[
                             html.Div(
-                                className="editorial-card",
+                                className="glass-panel",
                                 children=[
-                                    html.H3("Dashboard Preferences", className="editorial-heading mb-3", style={"fontSize": "1.4rem"}),
+                                    html.H3("Dashboard Preferences", className="glass-heading mb-3", style={"fontSize": "1.3rem"}),
                                     dbc.Row(
                                         className="g-3",
                                         children=[
@@ -132,14 +132,7 @@ def render_settings(settings_data: dict[str, Any], health: dict[str, Any]) -> ht
                                     html.Button(
                                         "Save Settings",
                                         id="save-settings-btn",
-                                        className="btn mt-3",
-                                        style={
-                                            "backgroundColor": "var(--accent-peach)",
-                                            "color": "var(--text-primary)",
-                                            "borderRadius": "12px",
-                                            "fontWeight": "600",
-                                            "padding": "10px 22px",
-                                        },
+                                        className="btn glass-btn-primary mt-3",
                                         n_clicks=0,
                                     ),
                                 ],
@@ -151,13 +144,13 @@ def render_settings(settings_data: dict[str, Any], health: dict[str, Any]) -> ht
                         lg=5,
                         children=[
                             html.Div(
-                                className="editorial-card h-100",
+                                className="glass-panel h-100",
                                 children=[
-                                    html.H3("System Information", className="editorial-heading mb-3", style={"fontSize": "1.4rem"}),
+                                    html.H3("System Information", className="glass-heading mb-3", style={"fontSize": "1.3rem"}),
                                     html.Div(f"Backend Status: {'Online' if health.get('backend_online') else 'Offline'}", className="mb-2 mono-value"),
                                     html.Div(f"Database: {health.get('database', 'unknown')}", className="mb-2 mono-value"),
                                     html.Div(f"Backend Version: {health.get('version', 'unknown')}", className="mb-3 mono-value"),
-                                    html.Hr(style={"borderColor": "var(--border-subtle)"}),
+                                    html.Hr(style={"borderColor": "rgba(255, 255, 255, 0.14)"}),
                                     html.Div("Hardware Profile", style={"fontWeight": "600", "marginBottom": "6px"}),
                                     html.Ul(
                                         className="mb-0",

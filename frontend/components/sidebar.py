@@ -58,7 +58,7 @@ def build_sidebar(active_path: str = "/") -> html.Aside:
                                 html.I(className="bi bi-lightning-charge"),
                                 className="brand-dot",
                             ),
-                            html.Span("WattEditorial", className="brand-title"),
+                            html.Span("Smart Energy Monitor", className="brand-title"),
                         ],
                     ),
                     html.Button(
@@ -73,7 +73,7 @@ def build_sidebar(active_path: str = "/") -> html.Aside:
             html.Nav(links, className="sidebar-nav", **{"aria-label": "Main navigation"}),
             html.Div(
                 className="pt-3 border-top sidebar-footer-text",
-                style={"borderColor": "var(--border-subtle)"},
+                style={"borderColor": "rgba(255, 255, 255, 0.12)"},
                 children=[
                     html.Small(
                         "2 CT + 1 PZEM + 4 Relays",

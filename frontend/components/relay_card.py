@@ -1,4 +1,4 @@
-"""Independent relay status card component (monitoring-only in Phase 3)."""
+"""Independent relay glass card component (monitoring-only in Phase 3)."""
 
 from typing import Any
 
@@ -17,7 +17,7 @@ def build_relay_summary_card(relay: dict[str, Any], show_history_hint: bool = Fa
     pill_cls = "status-pill online" if commanded else "status-pill neutral"
 
     return html.Div(
-        className="editorial-card interactive h-100",
+        className="glass-panel interactive h-100",
         children=[
             html.Div(
                 className="d-flex align-items-center justify-content-between mb-2",
@@ -54,7 +54,7 @@ def build_relay_summary_card(relay: dict[str, Any], show_history_hint: bool = Fa
             html.Div(
                 "Monitoring only (Phase 3)",
                 className="mt-2 pt-2 border-top",
-                style={"borderColor": "var(--border-subtle)", "fontSize": "0.74rem", "color": "var(--text-muted)"},
+                style={"borderColor": "rgba(255, 255, 255, 0.12)", "fontSize": "0.74rem", "color": "var(--text-muted)"},
             )
             if show_history_hint
             else None,

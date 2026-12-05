@@ -53,8 +53,7 @@ def render_overview(
     banner = None
     if is_stale:
         banner = html.Div(
-            className="editorial-card mb-4",
-            style={"background": "var(--status-warning-bg)", "borderColor": "var(--status-warning)"},
+            className="glass-panel warning-banner mb-4",
             children=[
                 html.Strong("Stale Telemetry: "),
                 html.Span(
@@ -65,8 +64,7 @@ def render_overview(
         )
     elif not reading:
         banner = html.Div(
-            className="editorial-card mb-4",
-            style={"background": "var(--bg-secondary)"},
+            className="glass-panel mb-4",
             children=[
                 html.Strong("No Telemetry Yet: "),
                 html.Span("Waiting for ESP32 readings via POST /api/telemetry."),
@@ -85,7 +83,7 @@ def render_overview(
         [
             html.Div(
                 className="d-flex justify-content-between align-items-center py-2 border-bottom alert-row-enter",
-                style={"borderColor": "var(--border-subtle)"},
+                style={"borderColor": "rgba(255, 255, 255, 0.12)"},
                 children=[
                     html.Div(
                         [
@@ -116,7 +114,7 @@ def render_overview(
                 children=[
                     html.Div(
                         [
-                            html.H2("Energy Overview", className="editorial-heading mb-1", style={"fontSize": "2.2rem"}),
+                            html.H2("Energy Overview", className="glass-heading mb-1", style={"fontSize": "2rem"}),
                             html.P(
                                 "Whole-system PZEM-004T v3.0 summary, two CT clamp channels, and four independent relays.",
                                 className="mb-0",
@@ -128,7 +126,7 @@ def render_overview(
                 ],
             ),
             banner,
-            html.H3("Overall Mains (PZEM-004T v3.0)", className="editorial-heading mb-3", style={"fontSize": "1.35rem"}),
+            html.H3("Overall Mains (PZEM-004T v3.0)", className="glass-heading mb-3", style={"fontSize": "1.2rem"}),
             dbc.Row(
                 className="g-3 mb-4",
                 children=[
@@ -139,7 +137,7 @@ def render_overview(
                     dbc.Col(build_metric_card("Estimated Cost", cost_str, "", f"Est. at {currency}{tariff}/kWh" if tariff is not None else "Set tariff in Settings", "neutral", "bi bi-receipt"), xs=12, sm=12, lg=6, xl=2),
                 ],
             ),
-            html.H3("Monitored Devices (2 CT Channels)", className="editorial-heading mb-3", style={"fontSize": "1.35rem"}),
+            html.H3("Monitored Devices (2 CT Channels)", className="glass-heading mb-3", style={"fontSize": "1.2rem"}),
             dbc.Row(
                 className="g-4 mb-4",
                 children=[
@@ -170,7 +168,7 @@ def render_overview(
                 children=[
                     dbc.Col(
                         html.Div(
-                            className="editorial-card",
+                            className="glass-panel",
                             children=[dcc.Graph(figure=build_pzem_power_chart(recent_readings), config={"displayModeBar": False})],
                         ),
                         xs=12,
@@ -178,7 +176,7 @@ def render_overview(
                     ),
                     dbc.Col(
                         html.Div(
-                            className="editorial-card",
+                            className="glass-panel",
                             children=[dcc.Graph(figure=build_ct_comparison_chart(ct1_readings, ct2_readings, d1_name, d2_name), config={"displayModeBar": False})],
                         ),
                         xs=12,
@@ -186,15 +184,15 @@ def render_overview(
                     ),
                 ],
             ),
-            html.H3("Independent Relays (4 Channels — Monitoring Only)", className="editorial-heading mb-3", style={"fontSize": "1.35rem"}),
+            html.H3("Independent Relays (4 Channels — Monitoring Only)", className="glass-heading mb-3", style={"fontSize": "1.2rem"}),
             dbc.Row(
                 className="g-3 mb-4",
                 children=[dbc.Col(build_relay_summary_card(r), xs=12, sm=6, xl=3) for r in relays[:4]],
             ),
             html.Div(
-                className="editorial-card",
+                className="glass-panel",
                 children=[
-                    html.H3("Recent Alerts", className="editorial-heading mb-3", style={"fontSize": "1.35rem"}),
+                    html.H3("Recent Alerts", className="glass-heading mb-3", style={"fontSize": "1.2rem"}),
                     *alert_items,
                 ],
             ),

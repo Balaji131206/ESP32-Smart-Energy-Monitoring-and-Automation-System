@@ -15,13 +15,13 @@ def build_detail_drawer() -> html.Div:
                 children=[
                     html.Div(
                         className="d-flex align-items-center justify-content-between pb-3 border-bottom",
-                        style={"borderColor": "var(--border-subtle)"},
+                        style={"borderColor": "rgba(255, 255, 255, 0.14)"},
                         children=[
                             html.H2(
                                 "Details",
                                 id="detail-drawer-title",
-                                className="editorial-heading mb-0",
-                                style={"fontSize": "1.5rem"},
+                                className="glass-heading mb-0",
+                                style={"fontSize": "1.35rem"},
                             ),
                             html.Button(
                                 html.I(className="bi bi-x-lg"),

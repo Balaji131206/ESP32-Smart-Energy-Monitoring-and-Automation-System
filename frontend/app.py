@@ -34,9 +34,8 @@ from services.settings_service import DashboardSettings, load_settings, save_set
 
 GOOGLE_FONTS_URL = (
     "https://fonts.googleapis.com/css2?"
-    "family=Instrument+Serif:ital@0;1&"
-    "family=JetBrains+Mono:wght@400;500;600&"
-    "family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    "family=Inter:wght@400;500;600;700&"
+    "family=JetBrains+Mono:wght@400;500;600&display=swap"
 )
 
 
@@ -111,7 +110,7 @@ def create_app() -> Dash:
         __name__,
         external_stylesheets=[dbc.themes.BOOTSTRAP, dbc.icons.BOOTSTRAP, GOOGLE_FONTS_URL],
         suppress_callback_exceptions=True,
-        title="WattEditorial — Smart Energy Monitor",
+        title="Smart Energy Monitor — visionOS Glass Dashboard",
         meta_tags=[{"name": "viewport", "content": "width=device-width, initial-scale=1"}],
     )
 

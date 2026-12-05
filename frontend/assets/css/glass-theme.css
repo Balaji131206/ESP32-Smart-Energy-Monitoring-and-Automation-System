@@ -1,0 +1,78 @@
+:root {
+  /* visionOS Glassmorphism Palette */
+  --bg-fallback: #15171c;
+  --bg-scrim: rgba(14, 16, 21, 0.56);
+
+  --glass-bg: rgba(255, 255, 255, 0.11);
+  --glass-bg-strong: rgba(24, 27, 34, 0.62);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.16);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.06);
+
+  --glass-border: rgba(255, 255, 255, 0.21);
+  --glass-border-hover: rgba(255, 255, 255, 0.36);
+  --glass-highlight: rgba(255, 255, 255, 0.22);
+
+  --text-primary: rgba(255, 255, 255, 0.96);
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --text-muted: rgba(255, 255, 255, 0.52);
+
+  /* Refined Teal Accent & Semantic States */
+  --accent-teal: #4fd1c5;
+  --accent-teal-soft: rgba(79, 209, 197, 0.18);
+  --accent-teal-border: rgba(79, 209, 197, 0.42);
+
+  --status-success: #6ee7b7;
+  --status-success-bg: rgba(16, 185, 129, 0.18);
+  --status-warning: #fbbf24;
+  --status-warning-bg: rgba(245, 158, 11, 0.18);
+  --status-critical: #f87171;
+  --status-critical-bg: rgba(239, 68, 68, 0.18);
+  --status-neutral: rgba(255, 255, 255, 0.74);
+  --status-neutral-bg: rgba(255, 255, 255, 0.10);
+
+  --shadow-glass: 0 14px 38px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--glass-highlight);
+  --shadow-glass-hover: 0 20px 48px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+  --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.48);
+
+  --radius-card: 24px;
+  --radius-control: 14px;
+  --radius-pill: 999px;
+
+  --sidebar-width: 252px;
+  --sidebar-collapsed-width: 82px;
+  --sidebar-gap: 18px;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+
+html,
+body {
+  min-height: 100vh;
+  background-color: var(--bg-fallback);
+  background-image:
+    linear-gradient(180deg, rgba(16, 18, 24, 0.48), rgba(14, 16, 21, 0.68)),
+    url("/assets/images/interior-bg.jpg"),
+    radial-gradient(circle at 20% 20%, #3a332b 0%, #1c1e24 55%, #121419 100%);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass-heading {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.mono-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

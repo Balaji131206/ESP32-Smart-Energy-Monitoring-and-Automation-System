@@ -1,4 +1,4 @@
-"""Editorial metric card component."""
+"""visionOS glassmorphism metric card component."""
 
 from dash import html
 
@@ -8,25 +8,27 @@ def build_metric_card(
     value: str,
     unit: str = "",
     subtitle: str = "",
-    accent: str = "peach",
+    accent: str = "teal",
     icon_class: str = "bi bi-lightning",
 ) -> html.Div:
     badge_bg = {
-        "peach": "var(--accent-peach-soft)",
-        "terracotta": "#f7eae4",
+        "teal": "var(--accent-teal-soft)",
+        "peach": "var(--accent-teal-soft)",
+        "terracotta": "var(--status-warning-bg)",
         "success": "var(--status-success-bg)",
-        "neutral": "var(--bg-secondary)",
-    }.get(accent, "var(--accent-peach-soft)")
+        "neutral": "var(--status-neutral-bg)",
+    }.get(accent, "var(--accent-teal-soft)")
 
     badge_fg = {
-        "peach": "var(--accent-brown)",
-        "terracotta": "var(--accent-terracotta)",
+        "teal": "var(--accent-teal)",
+        "peach": "var(--accent-teal)",
+        "terracotta": "var(--status-warning)",
         "success": "var(--status-success)",
         "neutral": "var(--text-secondary)",
-    }.get(accent, "var(--accent-brown)")
+    }.get(accent, "var(--accent-teal)")
 
     return html.Div(
-        className="editorial-card interactive h-100",
+        className="glass-panel interactive h-100",
         children=[
             html.Div(
                 className="d-flex align-items-center justify-content-between mb-3",
@@ -35,7 +37,7 @@ def build_metric_card(
                         title,
                         style={
                             "fontSize": "0.84rem",
-                            "fontWeight": "600",
+                            "fontWeight": "500",
                             "color": "var(--text-secondary)",
                         },
                     ),
@@ -44,9 +46,10 @@ def build_metric_card(
                         style={
                             "width": "34px",
                             "height": "34px",
-                            "borderRadius": "10px",
+                            "borderRadius": "11px",
                             "background": badge_bg,
                             "color": badge_fg,
+                            "border": "1px solid rgba(255, 255, 255, 0.14)",
                             "display": "inline-flex",
                             "alignItems": "center",
                             "justifyContent": "center",
@@ -61,7 +64,7 @@ def build_metric_card(
                         value,
                         className="mono-value",
                         style={
-                            "fontSize": "1.85rem",
+                            "fontSize": "1.8rem",
                             "fontWeight": "600",
                             "color": "var(--text-primary)",
                             "lineHeight": "1.15",
@@ -69,7 +72,7 @@ def build_metric_card(
                     ),
                     html.Span(
                         unit,
-                        style={"fontSize": "0.9rem", "color": "var(--text-secondary)"},
+                        style={"fontSize": "0.88rem", "color": "var(--text-secondary)"},
                     )
                     if unit
                     else None,
