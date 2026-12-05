@@ -23,3 +23,14 @@ def test_sidebar_contains_all_expected_pages() -> None:
         "Devices",
         "Settings",
     ]
+
+
+def test_initial_layout_contains_no_milestone_or_dev_text() -> None:
+    app = create_app()
+    rendered = str(app.layout)
+    assert "MILESTONE" not in rendered
+    assert "Milestone" not in rendered
+    assert "PHASE 3" not in rendered
+    assert "Overview Workspace" not in rendered
+    assert "Smart Energy Monitor" in rendered
+    assert "Connecting to backend & telemetry" in rendered

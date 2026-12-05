@@ -1,4 +1,4 @@
-"""Plotly Dash application shell — Phase 3 Milestone 1."""
+"""Plotly Dash application entrypoint — Smart Energy Monitor."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import dash_bootstrap_components as dbc
 from dash import ALL, Dash, Input, Output, State, callback_context, dcc, html
 
 from components.drawer import build_detail_drawer
-from components.loading import build_skeleton_card
+from components.loading import build_initial_loading_view
 from components.sidebar import ROUTE_META, build_sidebar
 from components.toast import build_toast_container, build_toast_item
 from components.topbar import build_status_pill, build_topbar
@@ -37,71 +37,6 @@ GOOGLE_FONTS_URL = (
     "family=Inter:wght@400;500;600;700&"
     "family=JetBrains+Mono:wght@400;500;600&display=swap"
 )
-
-
-def _build_milestone1_placeholder(pathname: str) -> html.Div:
-    title, _ = ROUTE_META.get(pathname, ("Overview", "Dashboard / Overview"))
-    return html.Div(
-        className="page-transition-wrap",
-        children=[
-            html.Div(
-                className="editorial-card mb-4",
-                children=[
-                    html.Div(
-                        className="d-flex flex-wrap align-items-center justify-content-between gap-3",
-                        children=[
-                            html.Div(
-                                children=[
-                                    html.Span(
-                                        "PHASE 3 — MILESTONE 1 SHELL",
-                                        style={
-                                            "fontSize": "0.72rem",
-                                            "fontWeight": "600",
-                                            "letterSpacing": "0.08em",
-                                            "color": "var(--accent-terracotta)",
-                                        },
-                                    ),
-                                    html.H2(
-                                        f"{title} Workspace",
-                                        className="editorial-heading mt-1 mb-1",
-                                        style={"fontSize": "2.1rem"},
-                                    ),
-                                    html.P(
-                                        "Warm editorial light design system, sliding sidebar, "
-                                        "right-side detail drawer, and motion primitives are active. "
-                                        "Live FastAPI data integration begins in Milestone 2.",
-                                        className="mb-0",
-                                        style={"color": "var(--text-secondary)", "maxWidth": "680px"},
-                                    ),
-                                ]
-                            ),
-                            html.Button(
-                                "Inspect Sample Drawer",
-                                id="demo-open-drawer-btn",
-                                className="btn",
-                                style={
-                                    "backgroundColor": "var(--accent-peach)",
-                                    "color": "var(--text-primary)",
-                                    "borderRadius": "12px",
-                                    "fontWeight": "600",
-                                    "padding": "10px 18px",
-                                },
-                                n_clicks=0,
-                            ),
-                        ],
-                    )
-                ],
-            ),
-            dbc.Row(
-                className="g-4",
-                children=[
-                    dbc.Col(build_skeleton_card("110px"), xs=12, md=6, xl=4),
-                    dbc.Col(build_skeleton_card("110px"), xs=12, md=6, xl=4),
-                    dbc.Col(build_skeleton_card("110px"), xs=12, md=12, xl=4),
-                ],
-            ),
-        ],
-    )
 
 
 def create_app() -> Dash:
@@ -139,7 +74,7 @@ def create_app() -> Dash:
                     html.Main(
                         id="page-content",
                         className="app-content",
-                        children=_build_milestone1_placeholder("/"),
+                        children=build_initial_loading_view(),
                     ),
                 ],
             ),
@@ -288,7 +223,6 @@ def create_app() -> Dash:
     @app.callback(
         Output("detail-drawer-store", "data"),
         Input({"type": "ct-inspect-card", "circuit_id": ALL}, "n_clicks"),
-        Input("demo-open-drawer-btn", "n_clicks"),
         Input("close-detail-drawer-btn", "n_clicks"),
         Input("detail-drawer-backdrop", "n_clicks"),
         State("telemetry-store", "data"),
@@ -298,7 +232,6 @@ def create_app() -> Dash:
     )
     def toggle_detail_drawer(
         _ct_clicks: list[int],
-        _open_clicks: int,
         _close_clicks: int,
         _backdrop_clicks: int,
         telemetry_state: dict[str, Any],
@@ -327,13 +260,6 @@ def create_app() -> Dash:
                 body = f"Channel {cid} currently has no telemetry readings."
             return {"open": True, "title": label, "body": body}
 
-        if trigger == "demo-open-drawer-btn":
-            return {
-                "open": True,
-                "title": "System Configuration",
-                "body": "Hardware: 1 ESP32-WROOM-32, 2 CT Clamps (circuit_1, circuit_2), "
-                "1 PZEM-004T v3.0, and 4 independent 5V relays.",
-            }
         return {**current, "open": False}
 
     @app.callback(
@@ -464,16 +390,25 @@ def create_app() -> Dash:
     @app.callback(
         Output("toast-stack", "children"),
         Input("topbar-notify-btn", "n_clicks"),
+        State("health-store", "data"),
+        State("telemetry-store", "data"),
         prevent_initial_call=True,
     )
-    def show_notification_toast(n_clicks: int) -> list[Any]:
+    def show_notification_toast(
+        n_clicks: int,
+        health: dict[str, Any],
+        telemetry: dict[str, Any],
+    ) -> list[Any]:
         if not n_clicks:
             return []
+        if not (health or {}).get("backend_online"):
+            return [build_toast_item("System Status", "Backend is currently offline.", variant="error")]
+        freshness = (telemetry or {}).get("freshness", "offline")
         return [
             build_toast_item(
-                "Notifications",
-                "Live FastAPI alert streaming will be connected in Milestone 2.",
-                variant="success",
+                "Telemetry Status",
+                f"Backend connected. Telemetry state: {freshness}.",
+                variant="success" if freshness == "fresh" else "warning",
             )
         ]
 
