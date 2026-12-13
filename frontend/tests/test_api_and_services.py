@@ -12,7 +12,6 @@ from api.client import BackendApiClient
 from services.analytics_service import summarize_readings
 from services.device_service import fetch_health
 from services.reading_service import compute_freshness_status, fetch_latest_with_fallback
-from services.relay_service import format_relay_actual_state
 from services.settings_service import DashboardSettings, load_settings, save_settings
 
 
@@ -61,12 +60,6 @@ def test_freshness_status_thresholds() -> None:
     assert compute_freshness_status((now - timedelta(seconds=35)).isoformat(), 20, now) == "stale"
     assert compute_freshness_status((now - timedelta(seconds=120)).isoformat(), 20, now) == "offline"
     assert compute_freshness_status(None, 20, now) == "offline"
-
-
-def test_relay_actual_state_never_fabricates_without_feedback() -> None:
-    assert format_relay_actual_state({"commanded_state": True, "feedback_available": False, "actual_state": None}) == "Unknown"
-    assert format_relay_actual_state({"commanded_state": True, "feedback_available": True, "actual_state": True}) == "ON"
-    assert format_relay_actual_state({"commanded_state": False, "feedback_available": True, "actual_state": False}) == "OFF"
 
 
 def test_analytics_does_not_invent_missing_data() -> None:

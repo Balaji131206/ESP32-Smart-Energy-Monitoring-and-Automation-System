@@ -2,12 +2,12 @@
 
 namespace {
 constexpr std::array<const char*, pin_config::kRelayCount> kRelayIds = {
-    "relay_1", "relay_2", "relay_3", "relay_4"};
+    "relay_1", "relay_2"};
 }  // namespace
 
 RelayManager::RelayManager(
     const std::array<uint8_t, pin_config::kRelayCount>& pins, bool active_low)
-    : pins_(pins), active_low_(active_low), commanded_states_{false, false, false, false} {}
+    : pins_(pins), active_low_(active_low), commanded_states_{false, false} {}
 
 void RelayManager::begin() {
     for (size_t i = 0; i < pins_.size(); ++i) {

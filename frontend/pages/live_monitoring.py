@@ -61,7 +61,7 @@ def render_live_monitoring(
         dbc.Table(
             [
                 html.Thead(html.Tr([html.Th("Reading ID"), html.Th("Received (UTC)"), html.Th("Voltage"), html.Th("Current"), html.Th("PZEM Power"), html.Th("Energy")])),
-                html.Tbody(rows),
+                html.Tbody(rows, id={"type": "live-tbody", "key": "main"}),
             ],
             responsive=True,
             hover=True,
@@ -82,14 +82,18 @@ def render_live_monitoring(
                         [
                             html.H2("Live Monitoring", className="glass-heading mb-1", style={"fontSize": "2rem"}),
                             html.P(
-                                "Auto-refreshing every 5 seconds without full-page reloads.",
+                                "Real-time control-room monitoring of energy system.",
                                 className="mb-0",
                                 style={"color": "var(--text-secondary)"},
                             ),
                         ]
                     ),
                     html.Span(
-                        [html.Span(className="status-dot fresh-pulse-dot" if pulse else "status-dot"), html.Span(label)],
+                        [
+                            html.Span(className="status-dot fresh-pulse-dot" if pulse else "status-dot"),
+                            html.Span(label, id={"type": "live-freshness-label", "key": "main"}),
+                        ],
+                        id={"type": "live-freshness-pill", "key": "main"},
                         className=f"status-pill {cls}",
                     ),
                 ],
@@ -115,8 +119,8 @@ def render_live_monitoring(
             dbc.Row(
                 className="g-4 mb-4",
                 children=[
-                    dbc.Col(html.Div(className="glass-panel", children=[dcc.Graph(figure=build_pzem_power_chart(recent_readings, "Live PZEM Power (W)"), config={"displayModeBar": False})]), xs=12, lg=6),
-                    dbc.Col(html.Div(className="glass-panel", children=[dcc.Graph(figure=build_voltage_current_chart(recent_readings), config={"displayModeBar": False})]), xs=12, lg=6),
+                    dbc.Col(html.Div(className="glass-panel", children=[dcc.Graph(id={"type": "live-chart", "key": "live-pzem"}, figure=build_pzem_power_chart(recent_readings, "Live PZEM Power (W)"), config={"displayModeBar": False})]), xs=12, lg=6),
+                    dbc.Col(html.Div(className="glass-panel", children=[dcc.Graph(id={"type": "live-chart", "key": "live-voltage"}, figure=build_voltage_current_chart(recent_readings), config={"displayModeBar": False})]), xs=12, lg=6),
                 ],
             ),
             html.Div(

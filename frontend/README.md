@@ -1,6 +1,6 @@
 # Smart Energy Monitor — Frontend Dashboard (Plotly Dash)
 
-visionOS-inspired glassmorphism dashboard for the ESP32 Smart Energy Monitoring and Automation System (`2` CT channels + `1` PZEM-004T v3.0 + `4` independent relays).
+visionOS-inspired glassmorphism dashboard for the ESP32 Smart Energy Monitoring System (`2` CT channels + `1` PZEM-004T v3.0).
 
 ## Setup (Windows PowerShell)
 

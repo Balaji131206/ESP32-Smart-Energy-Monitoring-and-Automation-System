@@ -5,7 +5,7 @@
 #include "communication/http_telemetry_client.h"
 #include "communication/wifi_manager.h"
 #include "control/relay_manager.h"
-#include "sensors/simulated_sensor_manager.h"
+#include "sensors/hardware_sensor_manager.h"
 #include "services/telemetry_manager.h"
 
 class AppController {
@@ -19,7 +19,7 @@ private:
     void handleTelemetry(uint32_t now_ms);
 
     RelayManager relay_manager_;
-    SimulatedSensorManager sensor_manager_;
+    HardwareSensorManager sensor_manager_;
     TelemetryManager telemetry_manager_;
     WifiManager wifi_manager_;
     HttpTelemetryClient http_client_;

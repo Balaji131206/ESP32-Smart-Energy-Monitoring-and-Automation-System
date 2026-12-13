@@ -86,7 +86,7 @@ bool TelemetryManager::buildTelemetryJson(const EnergySnapshot& energy,
         doc["ts"] = nullptr;
     }
     doc["ts_valid"] = ts_valid;
-    doc["mode"] = "simulated";
+    doc["mode"] = "live";
 
     doc["voltage"] = roundTo(energy.voltage_v, 2);
     doc["total_current"] = roundTo(energy.total_current_a, 3);

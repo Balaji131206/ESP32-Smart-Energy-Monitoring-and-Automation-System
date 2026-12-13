@@ -1,21 +1,39 @@
+/* ==========================================================================
+   Glassmorphism Component Styles — Smart Energy Monitor Premium Redesign
+   ========================================================================== */
+
+/* Navigation Items */
 .nav-item-link {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
+  gap: 10px;
+  padding: 10px 12px;
   border-radius: var(--radius-control);
   color: var(--text-secondary);
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 500;
   white-space: nowrap;
   border: 1px solid transparent;
   transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  position: relative;
+}
+
+.nav-item-link::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--accent-teal-border);
+  transition: width 180ms ease, left 180ms ease;
 }
 
 .nav-item-link:hover {
-  background-color: rgba(255, 255, 255, 0.10);
+  background-color: var(--glass-bg-subtle);
   color: var(--text-primary);
+  border-color: var(--glass-border);
 }
 
 .nav-item-link:hover .nav-icon {
@@ -23,30 +41,36 @@
 }
 
 .nav-item-link.active {
-  background: var(--accent-teal-soft);
-  border-color: var(--accent-teal-border);
   color: var(--text-primary);
   font-weight: 600;
+}
+
+.nav-item-link.active::after {
+  width: calc(100% - 10px);
+  left: 5px;
 }
 
 .nav-icon {
   width: 20px;
   text-align: center;
   flex-shrink: 0;
-  font-size: 1.05rem;
-  transition: transform 180ms ease;
+  font-size: 1.1rem;
+  color: var(--accent-teal);
+  transition: transform 180ms ease, color 180ms ease;
 }
 
 .nav-label {
   transition: opacity 180ms ease;
+  white-space: nowrap;
 }
 
+/* Sidebar buttons */
 .sidebar-toggle-btn,
 .icon-action-btn {
   border: 1px solid var(--glass-border);
-  background: rgba(255, 255, 255, 0.10);
+  background: var(--glass-bg-subtle);
   color: var(--text-secondary);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   width: 36px;
   height: 36px;
   display: inline-flex;
@@ -58,25 +82,41 @@
 
 .sidebar-toggle-btn:hover,
 .icon-action-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--glass-bg-strong);
   border-color: var(--glass-border-hover);
   color: var(--text-primary);
 }
 
+/* Glass panels */
 .glass-panel {
   position: relative;
   overflow: hidden;
   background: var(--glass-bg);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-glass);
-  padding: 22px 24px;
+  padding: 20px 22px;
   transition: transform var(--motion-hover) var(--ease-glass),
-              box-shadow var(--motion-hover) var(--ease-glass),
-              border-color var(--motion-hover) var(--ease-glass),
-              background-color var(--motion-hover) var(--ease-glass);
+    box-shadow var(--motion-hover) var(--ease-glass),
+    border-color var(--motion-hover) var(--ease-glass),
+    background-color var(--motion-hover) var(--ease-glass);
+}
+
+.glass-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.04) 48%,
+    transparent 75%
+  );
+  transform: translateX(-110%);
+  transition: transform 650ms var(--ease-glass);
+  pointer-events: none;
 }
 
 .glass-panel.interactive::after {
@@ -86,7 +126,7 @@
   background: linear-gradient(
     115deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.07) 48%,
+    rgba(255, 255, 255, 0.04) 48%,
     transparent 75%
   );
   transform: translateX(-110%);
@@ -99,51 +139,69 @@
 }
 
 .glass-panel.interactive:hover {
-  transform: translateY(-3px) scale(1.008);
-  background: var(--glass-bg-elevated);
+  transform: translateY(-2px) scale(1.005);
+  background: var(--glass-bg-strong);
   box-shadow: var(--shadow-glass-hover);
   border-color: var(--glass-border-hover);
 }
 
 .glass-panel.warning-banner {
-  background: rgba(245, 158, 11, 0.14);
-  border-color: rgba(251, 191, 36, 0.42);
+  background: rgba(212, 180, 106, 0.12);
+  border-color: rgba(212, 180, 106, 0.30);
 }
 
+.glass-panel.positive {
+  background: var(--status-positive-bg);
+}
+
+.glass-panel.warning {
+  background: var(--status-warning-bg);
+}
+
+.glass-panel.critical {
+  background: var(--status-critical-bg);
+}
+
+.glass-panel.neutral {
+  background: var(--status-neutral-bg);
+}
+
+/* Glass subpanel */
 .glass-subpanel {
   background: var(--glass-bg-subtle);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
 }
 
+/* Status pills */
 .status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
+  gap: 5px;
+  padding: 4px 8px;
   border-radius: var(--radius-pill);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(8px);
 }
 
 .status-pill.online {
-  background: var(--status-success-bg);
-  color: var(--status-success);
-  border-color: rgba(110, 231, 183, 0.32);
+  background: var(--status-positive-bg);
+  color: var(--status-positive);
+  border-color: rgba(95, 156, 136, 0.24);
 }
 
 .status-pill.warning {
   background: var(--status-warning-bg);
   color: var(--status-warning);
-  border-color: rgba(251, 191, 36, 0.32);
+  border-color: rgba(212, 180, 106, 0.24);
 }
 
 .status-pill.offline {
   background: var(--status-critical-bg);
   color: var(--status-critical);
-  border-color: rgba(248, 113, 113, 0.32);
+  border-color: rgba(183, 114, 122, 0.24);
 }
 
 .status-pill.neutral {
@@ -152,8 +210,8 @@
 }
 
 .status-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: currentColor;
 }
@@ -162,35 +220,35 @@
 .table {
   --bs-table-bg: transparent;
   --bs-table-color: var(--text-primary);
-  --bs-table-border-color: rgba(255, 255, 255, 0.12);
-  --bs-table-hover-bg: rgba(255, 255, 255, 0.06);
+  --bs-table-border-color: rgba(255, 255, 255, 0.08);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.04);
   --bs-table-hover-color: var(--text-primary);
 }
 
 .table thead th {
   color: var(--text-secondary);
   font-weight: 600;
-  border-bottom-color: rgba(255, 255, 255, 0.18);
+  border-bottom-color: rgba(255, 255, 255, 0.10);
 }
 
 .form-control,
 .Select-control {
-  background-color: rgba(255, 255, 255, 0.10) !important;
+  background-color: var(--glass-bg) !important;
   border: 1px solid var(--glass-border) !important;
   color: var(--text-primary) !important;
-  border-radius: 12px !important;
+  border-radius: var(--radius-control) !important;
 }
 
 .form-control:focus {
-  background-color: rgba(255, 255, 255, 0.14) !important;
+  background-color: var(--glass-bg-strong) !important;
   border-color: var(--accent-teal-border) !important;
-  box-shadow: 0 0 0 3px rgba(79, 209, 197, 0.18) !important;
+  box-shadow: 0 0 0 3px var(--accent-teal-soft) !important;
   color: var(--text-primary) !important;
 }
 
 .form-label {
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 500;
 }
 
@@ -200,42 +258,42 @@
 }
 
 .Select-menu-outer {
-  background-color: rgba(24, 27, 34, 0.92) !important;
-  backdrop-filter: blur(20px);
+  background-color: var(--bg-secondary) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
   border: 1px solid var(--glass-border) !important;
   color: var(--text-primary) !important;
-  border-radius: 12px !important;
+  border-radius: var(--radius-control) !important;
   animation: dropdownFadeDown var(--motion-fast) var(--ease-glass);
 }
 
 .modal-content {
-  background: rgba(24, 27, 34, 0.86) !important;
-  backdrop-filter: blur(26px) saturate(160%);
+  background: var(--bg-secondary) !important;
+  backdrop-filter: blur(26px) saturate(160%) !important;
   border: 1px solid var(--glass-border) !important;
-  border-radius: 24px !important;
+  border-radius: var(--radius-card) !important;
   color: var(--text-primary) !important;
   animation: modalScaleIn var(--motion-modal) var(--ease-glass);
 }
 
 .nav-tabs {
-  border-bottom-color: rgba(255, 255, 255, 0.15);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .nav-tabs .nav-link {
   color: var(--text-secondary);
   border: none;
   border-radius: 12px 12px 0 0;
-  padding: 10px 18px;
+  padding: 10px 16px;
   transition: color 180ms ease, background-color 180ms ease;
 }
 
 .nav-tabs .nav-link:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--glass-bg-subtle);
 }
 
 .nav-tabs .nav-link.active {
-  background: var(--accent-teal-soft);
+  background: var(--glass-bg-strong);
   color: var(--accent-teal);
   border-bottom: 2px solid var(--accent-teal);
   font-weight: 600;
@@ -245,12 +303,12 @@
 .detail-drawer-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(10, 12, 16, 0.45);
+  background: rgba(10, 12, 16, 0.40);
   backdrop-filter: blur(4px);
   z-index: 1050;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 220ms ease;
+  transition: opacity 200ms ease;
 }
 
 .detail-drawer-backdrop.open {
@@ -260,23 +318,23 @@
 
 .detail-drawer {
   position: fixed;
-  top: 16px;
-  right: 16px;
-  bottom: 16px;
-  width: min(440px, calc(100vw - 32px));
-  background: rgba(22, 25, 32, 0.78);
+  top: 20px;
+  right: 20px;
+  bottom: 20px;
+  width: min(420px, calc(100vw - 40px));
+  background: var(--bg-secondary);
   backdrop-filter: blur(28px) saturate(160%);
   -webkit-backdrop-filter: blur(28px) saturate(160%);
   border: 1px solid var(--glass-border);
-  border-radius: 24px;
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow-drawer);
   z-index: 1060;
-  padding: 24px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  transform: translateX(calc(100% + 24px));
-  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  gap: 12px;
+  transform: translateX(calc(100% + 20px));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
   overflow-y: auto;
 }
 
@@ -287,38 +345,38 @@
 /* Top-right glass toast stack */
 .toast-stack {
   position: fixed;
-  top: 96px;
-  right: 24px;
+  top: 88px;
+  right: 20px;
   z-index: 1070;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-width: 360px;
+  gap: 8px;
+  max-width: 340px;
 }
 
 .toast-item {
-  background: rgba(24, 27, 34, 0.82);
-  backdrop-filter: blur(22px);
+  background: var(--bg-secondary);
+  backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
-  border-left: 4px solid var(--accent-teal);
-  border-radius: 16px;
-  padding: 12px 16px;
+  border-left: 3px solid var(--accent-teal);
+  border-radius: var(--radius-control);
+  padding: 10px 14px;
   box-shadow: var(--shadow-glass-hover);
-  animation: toastSlideIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: toastSlideIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.toast-item.success { border-left-color: var(--status-success); }
+.toast-item.success { border-left-color: var(--status-positive); }
 .toast-item.warning { border-left-color: var(--status-warning); }
 .toast-item.error   { border-left-color: var(--status-critical); }
 
 /* Glass skeleton shimmer */
 .skeleton-block {
-  border-radius: 12px;
+  border-radius: 10px;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.06) 25%,
-    rgba(255, 255, 255, 0.14) 50%,
-    rgba(255, 255, 255, 0.06) 75%
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 75%
   );
   background-size: 200% 100%;
   animation: skeletonShimmer 1.5s infinite linear;
@@ -328,14 +386,14 @@
   background: var(--accent-teal-soft);
   border: 1px solid var(--accent-teal-border);
   color: var(--text-primary);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   font-weight: 600;
   padding: 10px 20px;
   transition: background-color 160ms ease, transform 160ms ease;
 }
 
 .glass-btn-primary:hover {
-  background: rgba(79, 209, 197, 0.28);
+  background: rgba(127, 181, 160, 0.24);
   color: var(--text-primary);
   transform: translateY(-1px);
 }
@@ -347,3 +405,20 @@ select:focus-visible {
   outline: 2px solid var(--accent-teal);
   outline-offset: 2px;
 }
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.status-badge.positive { background: var(--status-positive-bg); color: var(--status-positive); }
+.status-badge.warning { background: var(--status-warning-bg); color: var(--status-warning); }
+.status-badge.critical { background: var(--status-critical-bg); color: var(--status-critical); }
+.status-badge.neutral { background: var(--status-neutral-bg); color: var(--status-neutral); }

@@ -18,7 +18,7 @@ def test_latest_and_detail_reading(api_client: TestClient) -> None:
     data = latest.json()
     assert data["reading_id"] == "r-000002"
     assert len(data["circuits"]) == 2
-    assert len(data["relays"]) == 4
+    assert len(data["relays"]) == 2
 
     by_id = api_client.get("/api/readings/r-000001?device_id=ESP32_001")
     assert by_id.status_code == 200
@@ -65,7 +65,7 @@ def test_circuit_readings_and_relay_history(api_client: TestClient) -> None:
 
     r_list = api_client.get("/api/relays?device_id=ESP32_001")
     assert r_list.status_code == 200
-    assert len(r_list.json()) == 4
+    assert len(r_list.json()) == 2
 
     r_hist = api_client.get("/api/relays/relay_1/history?device_id=ESP32_001")
     assert r_hist.status_code == 200

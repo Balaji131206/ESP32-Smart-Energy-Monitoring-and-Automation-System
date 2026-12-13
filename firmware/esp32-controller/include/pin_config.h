@@ -4,32 +4,39 @@
 #include <array>
 
 // ============================================================================
-// PROVISIONAL ESP32 WROOM-32 PIN CONFIGURATION (PHASE 1)
+// AUTHORITATIVE ESP32 WROOM-32 PIN CONFIGURATION
 // ============================================================================
-// Status: PROVISIONAL — verify against physical board and relay module before
-// hardware assembly. Do not use boot-strapping pins (0, 2, 5, 12, 15),
-// flash-connected pins (6..11), or input-only pins (34..39) for relay outputs.
-// ============================================================================
+
+#define RELAY1_PIN 18
+#define RELAY2_PIN 19
+
+#define CT1_PIN 33
+#define CT2_PIN 32
+
+#define PZEM_RX_PIN 22
+#define PZEM_TX_PIN 21
 
 namespace pin_config {
 
-constexpr size_t kRelayCount = 4;
+constexpr size_t kRelayCount = 2;
 constexpr size_t kCircuitCount = 2;
 
-// Relay output GPIOs (general-purpose, non-boot-strapping, non-flash)
-constexpr std::array<uint8_t, kRelayCount> kRelayPins = {18, 19, 23, 25};
-
-// Relay electrical polarity:
-// true  = active-LOW (typical 5V optocoupler relay module: HIGH=OFF, LOW=ON)
-// false = active-HIGH (LOW=OFF, HIGH=ON)
+// Relay output GPIOs (2-channel 5V relay module)
+constexpr std::array<uint8_t, kRelayCount> kRelayPins = {RELAY1_PIN, RELAY2_PIN};
 constexpr bool kRelayActiveLow = true;
 
-// Reserved UART2 pins for future PZEM-004T v3.0 energy meter (Phase 2+)
-constexpr uint8_t kReservedPzemRxPin = 16;
-constexpr uint8_t kReservedPzemTxPin = 17;
+// PZEM-004T V4.0 UART2 Pins (crossed RX/TX)
+constexpr uint8_t kPzemRxPin = PZEM_RX_PIN;
+constexpr uint8_t kPzemTxPin = PZEM_TX_PIN;
+constexpr uint32_t kPzemBaud = 9600;
 
-// Reserved ADC1 pins for future 2x SCT-013 CT channels (Phase 2+)
-// Note: ADC1 works concurrently with Wi-Fi; ADC2 cannot be used with Wi-Fi.
-constexpr std::array<uint8_t, kCircuitCount> kReservedCtAdc1Pins = {32, 33};
+// SCT-013-000 ADC1 Channels
+constexpr std::array<uint8_t, kCircuitCount> kCtAdc1Pins = {CT1_PIN, CT2_PIN};
+
+// CT Calibration Gate:
+// Keep false until each channel is physically conditioned and calibrated
+// against a trusted reference meter. Never report mV RMS as amperes.
+constexpr std::array<bool, kCircuitCount> kCtCalibrated = {false, false};
+constexpr std::array<double, kCircuitCount> kCtAmpsPerMv = {0.0, 0.0};
 
 }  // namespace pin_config

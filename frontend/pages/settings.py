@@ -159,7 +159,6 @@ def render_settings(settings_data: dict[str, Any], health: dict[str, Any]) -> ht
                                             html.Li("1 × ESP32 WROOM-32 controller"),
                                             html.Li("2 × SCT-013 CT clamps (circuit_1, circuit_2)"),
                                             html.Li("1 × PZEM-004T v3.0 overall meter"),
-                                            html.Li("4 × Independent 5V relay outputs"),
                                         ],
                                     ),
                                 ],

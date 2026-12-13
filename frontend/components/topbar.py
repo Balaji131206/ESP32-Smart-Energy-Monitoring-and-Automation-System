@@ -1,4 +1,4 @@
-"""Sticky top navigation bar with live status indicators."""
+"""Premium sticky top navigation bar with glassmorphism status indicators."""
 
 from dash import html
 
@@ -6,11 +6,23 @@ from components.sidebar import ROUTE_META
 
 
 def build_status_pill(label: str, state: str, pill_id: str, pulse: bool = False) -> html.Span:
-    dot_cls = "status-dot fresh-pulse-dot" if pulse else "status-dot"
+    """Build a status pill with background coloring based on state."""
+    # Map state to status class for color styling
+    state_classes = {
+        "online": "online",
+        "fresh": "online",
+        "stale": "warning",
+        "no_data": "neutral",
+        "offline": "offline",
+        "unknown": "neutral",
+    }
+    final_state = state_classes.get(state, "neutral")
+    # Determine if pill should have pulse dot
+    pulse_dot = "fresh-pulse-dot" if (state == "fresh" or state == "online") else "status-dot"
     return html.Span(
         id=pill_id,
-        className=f"status-pill {state}",
-        children=[html.Span(className=dot_cls), html.Span(label)],
+        className=f"status-pill {final_state}",
+        children=[html.Span(className=pulse_dot), html.Span(label)],
     )
 
 
@@ -50,7 +62,7 @@ def build_topbar(
                                 title,
                                 id="topbar-title",
                                 className="glass-heading mb-0",
-                                style={"fontSize": "1.55rem", "lineHeight": "1.15"},
+                                style={"fontSize": "1.5rem", "lineHeight": "1.2"},
                             ),
                         ]
                     ),
@@ -72,7 +84,7 @@ def build_topbar(
                         last_updated,
                         id="topbar-last-updated",
                         className="mono-value d-none d-md-inline",
-                        style={"fontSize": "0.78rem", "color": "var(--text-secondary)"},
+                        style={"fontSize": "0.72rem", "color": "var(--text-secondary)"},
                     ),
                     html.Button(
                         html.I(className="bi bi-bell"),

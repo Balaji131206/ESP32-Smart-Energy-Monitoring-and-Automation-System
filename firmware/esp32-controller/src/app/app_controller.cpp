@@ -26,7 +26,7 @@ void AppController::begin() {
     Serial.println();
     Serial.println(F("=========================================="));
     Serial.println(F("ESP32 Smart Energy Monitoring System"));
-    Serial.println(F("Phase 1 - Milestone 4: Full Phase 1 Firmware"));
+    Serial.println(F("Production Firmware — Live Hardware Acquisition"));
     Serial.printf("Device ID: %s\n", app_config::kDeviceId);
     Serial.printf("Endpoint : %s\n", TELEMETRY_ENDPOINT_URL);
     Serial.println(F("=========================================="));
@@ -64,13 +64,26 @@ void AppController::handleTelemetry(uint32_t now_ms) {
     }
     last_telemetry_ms_ = now_ms;
 
-    // Ensure energy is integrated up to the exact telemetry instant.
     sensor_manager_.update(now_ms);
     last_sensor_update_ms_ = now_ms;
 
+    const EnergySnapshot& snap = sensor_manager_.snapshot();
+    Serial.printf("[SENSORS] PZEM=%s CT1=%.1fmV(valid=%d,clip=%d) CT2=%.1fmV(valid=%d,clip=%d)\n",
+                  snap.pzem_valid ? "OK" : "INVALID",
+                  snap.circuits[0].rms_mv,
+                  snap.circuits[0].valid ? 1 : 0,
+                  snap.circuits[0].clipped ? 1 : 0,
+                  snap.circuits[1].rms_mv,
+                  snap.circuits[1].valid ? 1 : 0,
+                  snap.circuits[1].clipped ? 1 : 0);
+
+    if (!snap.pzem_valid) {
+        Serial.println(F("[TELEMETRY] Skipped: PZEM readings unavailable (NaN/invalid); refusing to fabricate."));
+        return;
+    }
+
     String json_payload;
-    if (!telemetry_manager_.buildTelemetryJson(
-            sensor_manager_.snapshot(), relay_manager_, json_payload)) {
+    if (!telemetry_manager_.buildTelemetryJson(snap, relay_manager_, json_payload)) {
         Serial.println(F("[TELEMETRY] Error: JSON serialization failed"));
         return;
     }

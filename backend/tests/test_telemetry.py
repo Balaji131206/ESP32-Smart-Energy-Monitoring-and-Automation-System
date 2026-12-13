@@ -31,7 +31,7 @@ def test_valid_telemetry_persists_all_records(
     assert db_session.scalar(select(func.count(Reading.id))) == 1
     assert db_session.scalar(select(func.count(Circuit.id))) == 2
     assert db_session.scalar(select(func.count(CircuitReading.id))) == 2
-    assert db_session.scalar(select(func.count(RelayState.id))) == 4
+    assert db_session.scalar(select(func.count(RelayState.id))) == 2
 
     reading = db_session.scalar(select(Reading).where(Reading.reading_id == "boot1-000001"))
     assert reading is not None
@@ -66,7 +66,7 @@ def test_duplicate_telemetry_is_idempotent(
 
     assert db_session.scalar(select(func.count(Reading.id))) == 1
     assert db_session.scalar(select(func.count(CircuitReading.id))) == 2
-    assert db_session.scalar(select(func.count(RelayState.id))) == 4
+    assert db_session.scalar(select(func.count(RelayState.id))) == 2
 
 
 def test_conflicting_duplicate_reading_id_returns_409(

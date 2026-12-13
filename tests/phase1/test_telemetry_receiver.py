@@ -36,8 +36,6 @@ def make_valid_payload() -> dict:
         "relays": [
             {"id": "relay_1", "commanded_state": False, "feedback_available": False, "actual_state": None},
             {"id": "relay_2", "commanded_state": False, "feedback_available": False, "actual_state": None},
-            {"id": "relay_3", "commanded_state": False, "feedback_available": False, "actual_state": None},
-            {"id": "relay_4", "commanded_state": False, "feedback_available": False, "actual_state": None},
         ],
     }
 
@@ -64,7 +62,7 @@ class TelemetryValidationUnitTests(unittest.TestCase):
         ok, _ = validate_telemetry(payload)
         self.assertFalse(ok)
 
-    def test_requires_exactly_four_relays(self) -> None:
+    def test_requires_exactly_two_relays(self) -> None:
         payload = make_valid_payload()
         payload["relays"].pop()
         ok, _ = validate_telemetry(payload)

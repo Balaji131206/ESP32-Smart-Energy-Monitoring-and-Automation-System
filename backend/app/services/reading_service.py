@@ -183,6 +183,9 @@ def get_circuit_readings(
     ]
 
 
+ACTIVE_RELAY_IDS = {"relay_1", "relay_2"}
+
+
 def list_relays(db: Session, device_id: str | None = None) -> list[RelayHistoryItemOut]:
     latest = get_latest_reading(db, device_id=device_id)
     if latest is None:
@@ -199,6 +202,7 @@ def list_relays(db: Session, device_id: str | None = None) -> list[RelayHistoryI
             received_at=latest.received_at,
         )
         for r in latest.relays
+        if r.relay_id in ACTIVE_RELAY_IDS
     ]
 
 

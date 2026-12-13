@@ -4,11 +4,11 @@ from app import create_app
 from components.sidebar import NAV_ITEMS, ROUTE_META
 
 
-def test_app_creates_with_eight_routes() -> None:
+def test_app_creates_with_five_routes() -> None:
     app = create_app()
     assert app is not None
-    assert len(NAV_ITEMS) == 8
-    assert len(ROUTE_META) == 8
+    assert len(NAV_ITEMS) == 5
+    assert len(ROUTE_META) == 5
 
 
 def test_sidebar_contains_all_expected_pages() -> None:
@@ -17,9 +17,6 @@ def test_sidebar_contains_all_expected_pages() -> None:
         "Overview",
         "Live Monitoring",
         "Analytics",
-        "Relay Control",
-        "Automation",
-        "Alerts",
         "Devices",
         "Settings",
     ]

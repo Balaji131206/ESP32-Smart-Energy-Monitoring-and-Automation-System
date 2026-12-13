@@ -1,13 +1,27 @@
+/* ==========================================================================
+   Glassmorphism Responsive Styles — Smart Energy Monitor Premium Redesign
+   ========================================================================== */
+
+/* Mobile menu button */
 .mobile-menu-btn {
   display: none;
+  z-index: 1060;
 }
 
+/* Tablet breakpoint */
 @media (max-width: 1199px) {
   .app-main {
     padding: 16px 18px 24px 6px;
   }
+
+  .app-topbar {
+    top: 16px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+  }
 }
 
+/* Mobile breakpoint */
 @media (max-width: 991px) {
   .mobile-menu-btn {
     display: inline-flex;
@@ -44,5 +58,64 @@
   .topbar-meta-group {
     flex-wrap: wrap;
     gap: 8px;
+  }
+
+  /* Sidebar collapse button visible on mobile */
+  .sidebar-toggle-btn {
+    display: none;
+  }
+}
+
+/* Further narrow mobile - slide-in drawer */
+@media (max-width: 767px) {
+  .app-sidebar {
+    transform: translateX(calc(-100% - 24px)) !important;
+    width: var(--sidebar-width) !important;
+  }
+
+  .app-shell.mobile-drawer-open .app-sidebar {
+    transform: translateX(0) !important;
+  }
+
+  .app-main {
+    margin-left: 0;
+    padding: 10px;
+  }
+
+  .app-topbar {
+    top: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .topbar-meta-group {
+    gap: 6px;
+  }
+
+  .topbar-meta-group .status-pill {
+    font-size: 0.65rem;
+    padding: 3px 6px;
+  }
+
+  .app-topbar.expanded {
+    padding: 12px 14px;
+  }
+
+  /* Full-width rows on mobile */
+  .dbc.Row > [class*="col-"] {
+    width: 100% !important;
+  }
+}
+
+/* Chart container responsiveness */
+@media (max-width: 991px) {
+  .glass-panel.chart-panel {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .glass-panel.chart-panel {
+    margin-bottom: 12px;
   }
 }

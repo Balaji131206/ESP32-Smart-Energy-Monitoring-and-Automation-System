@@ -36,7 +36,7 @@ def build_detail_drawer() -> html.Div:
                         id="detail-drawer-body",
                         children=[
                             html.P(
-                                "Select a circuit, device, or alert to inspect details.",
+                                "Select a circuit or device to inspect details.",
                                 style={"color": "var(--text-secondary)"},
                             )
                         ],

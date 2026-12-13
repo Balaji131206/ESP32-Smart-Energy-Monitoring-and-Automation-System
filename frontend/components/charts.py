@@ -1,4 +1,7 @@
-"""Translucent glassmorphism Plotly chart builders (refined teal & warm-white palette)."""
+"""Premium glassmorphism Plotly chart builders — Smart Energy Monitor Redesign.
+
+All charts use transparent backgrounds with teal accents, muted styling,
+and restraint animations per the design system."""
 
 from __future__ import annotations
 
@@ -12,29 +15,43 @@ def _base_layout(title: str, y_title: str, ui_rev: str = "chart") -> dict[str, A
         "uirevision": ui_rev,
         "title": {
             "text": title,
-            "font": {"family": "Inter, sans-serif", "size": 17, "color": "rgba(255, 255, 255, 0.94)"},
+            "font": {"family": "Inter, sans-serif", "size": 16, "color": "rgba(242, 243, 245, 0.94)"},
         },
         "paper_bgcolor": "rgba(0,0,0,0)",
         "plot_bgcolor": "rgba(0,0,0,0)",
-        "font": {"family": "Inter, sans-serif", "color": "rgba(255, 255, 255, 0.72)", "size": 12},
-        "margin": {"l": 48, "r": 20, "t": 48, "b": 40},
-        "xaxis": {"gridcolor": "rgba(255, 255, 255, 0.09)", "zeroline": False},
-        "yaxis": {"title": y_title, "gridcolor": "rgba(255, 255, 255, 0.09)", "zeroline": False},
+        "font": {"family": "Inter, sans-serif", "color": "rgba(163, 167, 173, 0.72)", "size": 11},
+        "margin": {"l": 40, "r": 20, "t": 40, "b": 35},
+        "xaxis": {
+            "gridcolor": "rgba(255, 255, 255, 0.06)",
+            "gridwidth": 0.8,
+            "zeroline": False,
+            "title": {"font": {"size": 10, "color": "rgba(163, 167, 173, 0.54)"}},
+            "tickfont": {"size": 9, "color": "rgba(163, 167, 173, 0.54)"},
+        },
+        "yaxis": {
+            "title": y_title,
+            "gridcolor": "rgba(255, 255, 255, 0.06)",
+            "gridwidth": 0.8,
+            "zeroline": False,
+            "title": {"font": {"size": 10, "color": "rgba(163, 167, 173, 0.54)"}},
+            "tickfont": {"size": 9, "color": "rgba(163, 167, 173, 0.54)"},
+        },
         "legend": {
             "orientation": "h",
             "yanchor": "bottom",
             "y": 1.02,
             "xanchor": "right",
             "x": 1,
-            "font": {"color": "rgba(255, 255, 255, 0.80)"},
+            "font": {"color": "rgba(163, 167, 173, 0.78)"},
         },
         "hovermode": "x unified",
         "hoverlabel": {
-            "bgcolor": "rgba(22, 25, 32, 0.90)",
-            "bordercolor": "rgba(79, 209, 197, 0.45)",
+            "bgcolor": "rgba(22, 25, 32, 0.92)",
+            "bordercolor": "rgba(127, 181, 160, 0.40)",
             "font": {"color": "#FFFFFF"},
         },
-        "transition": {"duration": 260, "easing": "cubic-in-out"},
+        # Plotly only accepts named easings (CSS cubic-bezier strings raise ValueError).
+        "transition": {"duration": 220, "easing": "cubic-in-out"},
     }
 
 
@@ -48,7 +65,7 @@ def build_empty_chart(title: str, message: str = "No telemetry readings availabl
         x=0.5,
         y=0.5,
         showarrow=False,
-        font={"size": 13, "color": "rgba(255, 255, 255, 0.52)"},
+        font={"size": 12, "color": "rgba(163, 167, 173, 0.52)"},
     )
     return fig
 
@@ -66,12 +83,12 @@ def build_pzem_power_chart(readings: list[dict[str, Any]], title: str = "Overall
             go.Scatter(
                 x=xs,
                 y=ys,
-                name="PZEM Total Power (W)",
+                name="PZEM Total Power",
                 mode="lines+markers",
-                line={"color": "#4FD1C5", "width": 2.5, "shape": "spline"},
-                marker={"size": 5, "color": "#FFFFFF"},
+                line={"color": "#7fb5a0", "width": 2.2, "shape": "spline"},
+                marker={"size": 4, "color": "#FFFFFF"},
                 fill="tozeroy",
-                fillcolor="rgba(79, 209, 197, 0.16)",
+                fillcolor="rgba(127, 181, 160, 0.10)",
             )
         ]
     )
@@ -98,9 +115,9 @@ def build_ct_comparison_chart(
             go.Scatter(
                 x=[r.get("received_at", "")[:19].replace("T", " ") for r in c1_ord],
                 y=[float(r["power"]) for r in c1_ord],
-                name=f"{device_1_name} (Est. W)",
+                name=f"{device_1_name}",
                 mode="lines",
-                line={"color": "#4FD1C5", "width": 2.3},
+                line={"color": "#7fb5a0", "width": 2.1},
             )
         )
     if c2_ord:
@@ -108,9 +125,9 @@ def build_ct_comparison_chart(
             go.Scatter(
                 x=[r.get("received_at", "")[:19].replace("T", " ") for r in c2_ord],
                 y=[float(r["power"]) for r in c2_ord],
-                name=f"{device_2_name} (Est. W)",
+                name=f"{device_2_name}",
                 mode="lines",
-                line={"color": "rgba(255, 255, 255, 0.78)", "width": 2.3, "dash": "dot"},
+                line={"color": "rgba(163, 167, 173, 0.50)", "width": 2.1, "dash": "dot"},
             )
         )
     fig.update_layout(**_base_layout(title, "Estimated Watts (W)", ui_rev="ct-compare"))
@@ -131,9 +148,9 @@ def build_voltage_current_chart(readings: list[dict[str, Any]]) -> go.Figure:
         go.Scatter(
             x=xs,
             y=volts,
-            name="Voltage (V)",
+            name="Voltage",
             mode="lines",
-            line={"color": "rgba(255, 255, 255, 0.85)", "width": 2.2},
+            line={"color": "rgba(255, 255, 255, 0.88)", "width": 2.0},
             yaxis="y",
         )
     )
@@ -141,9 +158,9 @@ def build_voltage_current_chart(readings: list[dict[str, Any]]) -> go.Figure:
         go.Scatter(
             x=xs,
             y=amps,
-            name="Total Current (A)",
+            name="Total Current",
             mode="lines",
-            line={"color": "#4FD1C5", "width": 2.2},
+            line={"color": "#7fb5a0", "width": 2.0},
             yaxis="y2",
         )
     )
@@ -153,6 +170,8 @@ def build_voltage_current_chart(readings: list[dict[str, Any]]) -> go.Figure:
         "overlaying": "y",
         "side": "right",
         "gridcolor": "rgba(0,0,0,0)",
+        "title": {"font": {"size": 10, "color": "rgba(163, 167, 173, 0.54)"}},
+        "tickfont": {"size": 9, "color": "rgba(163, 167, 173, 0.54)"},
     }
     fig.update_layout(**layout)
     return fig

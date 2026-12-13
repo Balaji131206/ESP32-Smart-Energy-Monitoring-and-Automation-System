@@ -1,69 +1,69 @@
 :root {
-  /* visionOS Glassmorphism Palette */
-  --bg-fallback: #15171c;
-  --bg-scrim: rgba(14, 16, 21, 0.56);
+  /* Premium Dark Glassmorphism Palette */
+  --bg-primary: #0a0b0d;
+  --bg-secondary: #111418;
+  --bg-elevated: #161a1e;
 
-  --glass-bg: rgba(255, 255, 255, 0.11);
-  --glass-bg-strong: rgba(24, 27, 34, 0.62);
-  --glass-bg-elevated: rgba(255, 255, 255, 0.16);
-  --glass-bg-subtle: rgba(255, 255, 255, 0.06);
+  --glass-bg: rgba(255, 255, 255, 0.055);
+  --glass-bg-strong: rgba(255, 255, 255, 0.08);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.10);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.04);
 
-  --glass-border: rgba(255, 255, 255, 0.21);
-  --glass-border-hover: rgba(255, 255, 255, 0.36);
-  --glass-highlight: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-border-hover: rgba(255, 255, 255, 0.15);
+  --glass-highlight: rgba(255, 255, 255, 0.04);
 
-  --text-primary: rgba(255, 255, 255, 0.96);
-  --text-secondary: rgba(255, 255, 255, 0.72);
-  --text-muted: rgba(255, 255, 255, 0.52);
+  --text-primary: #f2f3f5;
+  --text-secondary: #a3a7ad;
+  --text-muted: #6b6f76;
 
-  /* Refined Teal Accent & Semantic States */
-  --accent-teal: #4fd1c5;
-  --accent-teal-soft: rgba(79, 209, 197, 0.18);
-  --accent-teal-border: rgba(79, 209, 197, 0.42);
+  /* Primary Teal & Semantic States */
+  --accent-teal: #7fb5a0;
+  --accent-teal-soft: rgba(127, 181, 160, 0.18);
+  --accent-teal-border: rgba(127, 181, 160, 0.30);
 
-  --status-success: #6ee7b7;
-  --status-success-bg: rgba(16, 185, 129, 0.18);
-  --status-warning: #fbbf24;
-  --status-warning-bg: rgba(245, 158, 11, 0.18);
-  --status-critical: #f87171;
-  --status-critical-bg: rgba(239, 68, 68, 0.18);
-  --status-neutral: rgba(255, 255, 255, 0.74);
-  --status-neutral-bg: rgba(255, 255, 255, 0.10);
+  --status-positive: #5f9c88;
+  --status-positive-bg: rgba(95, 156, 136, 0.14);
+  --status-warning: #d4b46a;
+  --status-warning-bg: rgba(212, 180, 106, 0.14);
+  --status-critical: #b7727a;
+  --status-critical-bg: rgba(183, 114, 122, 0.14);
+  --status-neutral: #8ea3b8;
+  --status-neutral-bg: rgba(142, 163, 184, 0.10);
 
-  --shadow-glass: 0 14px 38px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--glass-highlight);
-  --shadow-glass-hover: 0 20px 48px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.30);
-  --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.48);
+  --shadow-glass: 0 12px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-glass-hover: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-drawer: -8px 0 32px rgba(0, 0, 0, 0.40);
 
-  --radius-card: 24px;
-  --radius-control: 14px;
-  --radius-pill: 999px;
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --radius-pill: 6px;
 
-  --sidebar-width: 252px;
-  --sidebar-collapsed-width: 82px;
-  --sidebar-gap: 18px;
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 80px;
+  --sidebar-gap: 8px;
 
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
 
-  /* Motion Design Tokens */
-  --motion-fast: 175ms;
-  --motion-hover: 220ms;
-  --motion-enter: 340ms;
-  --motion-page: 420ms;
-  --motion-modal: 280ms;
-  --motion-sidebar: 280ms;
-  --motion-stagger: 75ms;
+  /* Motion Design Tokens (180-250ms) */
+  --motion-fast: 150ms;
+  --motion-hover: 180ms;
+  --motion-enter: 200ms;
+  --motion-page: 220ms;
+  --motion-modal: 200ms;
+  --motion-sidebar: 200ms;
+  --motion-stagger: 50ms;
   --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html,
 body {
   min-height: 100vh;
-  background-color: var(--bg-fallback);
+  background-color: var(--bg-primary);
   background-image:
-    linear-gradient(180deg, rgba(16, 18, 24, 0.48), rgba(14, 16, 21, 0.68)),
-    url("/assets/images/interior-bg.jpg"),
-    radial-gradient(circle at 20% 20%, #3a332b 0%, #1c1e24 55%, #121419 100%);
+    radial-gradient(ellipse at 20% 20%, rgba(119, 181, 145, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(119, 181, 145, 0.05) 0%, transparent 50%);
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -73,6 +73,14 @@ body {
   padding: 0;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.glass-heading {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
 .glass-heading {

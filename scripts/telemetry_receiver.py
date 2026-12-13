@@ -12,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
 EXPECTED_CIRCUITS = 2
-EXPECTED_RELAYS = 4
+EXPECTED_RELAYS = 2
 
 
 def _is_number(value: Any) -> bool:

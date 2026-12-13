@@ -25,8 +25,6 @@ def make_valid_telemetry(reading_id: str = "4a7f12c0-000001") -> dict:
         "relays": [
             {"id": "relay_1", "commanded_state": False, "feedback_available": False, "actual_state": None},
             {"id": "relay_2", "commanded_state": False, "feedback_available": False, "actual_state": None},
-            {"id": "relay_3", "commanded_state": False, "feedback_available": False, "actual_state": None},
-            {"id": "relay_4", "commanded_state": False, "feedback_available": False, "actual_state": None},
         ],
     }
 
@@ -71,9 +69,35 @@ def test_six_circuits_rejected_returns_422(api_client: TestClient) -> None:
     assert res.status_code == 422
 
 
-def test_incorrect_relay_count_returns_422(api_client: TestClient) -> None:
+def test_one_relay_rejected_returns_422(api_client: TestClient) -> None:
     payload = make_valid_telemetry()
     payload["relays"].pop()
+    res = api_client.post("/api/telemetry", json=payload)
+    assert res.status_code == 422
+
+
+def test_three_relays_rejected_returns_422(api_client: TestClient) -> None:
+    payload = make_valid_telemetry()
+    payload["relays"].append(
+        {"id": "relay_3", "commanded_state": False, "feedback_available": False, "actual_state": None}
+    )
+    res = api_client.post("/api/telemetry", json=payload)
+    assert res.status_code == 422
+
+
+def test_four_relays_rejected_returns_422(api_client: TestClient) -> None:
+    payload = make_valid_telemetry()
+    for idx in (3, 4):
+        payload["relays"].append(
+            {"id": f"relay_{idx}", "commanded_state": False, "feedback_available": False, "actual_state": None}
+        )
+    res = api_client.post("/api/telemetry", json=payload)
+    assert res.status_code == 422
+
+
+def test_invalid_relay_id_rejected_returns_422(api_client: TestClient) -> None:
+    payload = make_valid_telemetry()
+    payload["relays"][1]["id"] = "relay_3"
     res = api_client.post("/api/telemetry", json=payload)
     assert res.status_code == 422
 

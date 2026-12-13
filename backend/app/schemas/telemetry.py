@@ -8,7 +8,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
 
 EXPECTED_CIRCUIT_IDS = {"circuit_1", "circuit_2"}
-EXPECTED_RELAY_IDS = {f"relay_{i}" for i in range(1, 5)}
+EXPECTED_RELAY_IDS = {"relay_1", "relay_2"}
 
 
 def _validate_non_negative_number(value: object) -> float:
@@ -65,7 +65,7 @@ class TelemetryIn(BaseModel):
     total_power: float
     energy_kwh: float
     circuits: list[CircuitTelemetryIn] = Field(..., min_length=2, max_length=2)
-    relays: list[RelayTelemetryIn] = Field(..., min_length=4, max_length=4)
+    relays: list[RelayTelemetryIn] = Field(..., min_length=2, max_length=2)
 
     @field_validator("voltage", "total_current", "total_power", "energy_kwh", mode="before")
     @classmethod
@@ -84,9 +84,9 @@ class TelemetryIn(BaseModel):
             )
 
         relay_ids = [r.id for r in self.relays]
-        if len(set(relay_ids)) != 4 or set(relay_ids) != EXPECTED_RELAY_IDS:
+        if len(set(relay_ids)) != 2 or set(relay_ids) != EXPECTED_RELAY_IDS:
             raise ValueError(
-                "relays must contain exactly relay_1 through relay_4 with no duplicates"
+                "relays must contain exactly relay_1 and relay_2 with no duplicates"
             )
 
         return self

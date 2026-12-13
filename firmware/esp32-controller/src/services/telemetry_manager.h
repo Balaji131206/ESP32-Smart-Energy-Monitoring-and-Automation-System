@@ -3,7 +3,7 @@
 #include <Arduino.h>
 
 #include "control/relay_manager.h"
-#include "sensors/simulated_sensor_manager.h"
+#include "sensors/hardware_sensor_manager.h"
 
 class TelemetryManager {
 public:

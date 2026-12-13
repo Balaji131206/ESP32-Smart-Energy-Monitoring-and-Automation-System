@@ -1,13 +1,11 @@
 @keyframes pageBlurSlideIn {
   from {
     opacity: 0;
-    transform: translateY(16px);
-    filter: blur(4px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
@@ -66,16 +64,7 @@
   }
 }
 
-@keyframes alertSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+
 
 @keyframes accordionReveal {
   from {
@@ -136,10 +125,6 @@
 .stagger-4 { animation-delay: calc(var(--motion-stagger) * 4); }
 .stagger-5 { animation-delay: calc(var(--motion-stagger) * 5); }
 .stagger-6 { animation-delay: calc(var(--motion-stagger) * 6); }
-
-.alert-row-enter {
-  animation: alertSlideIn var(--motion-hover) var(--ease-glass) both;
-}
 
 .fresh-pulse-dot {
   animation: freshPulse 2.4s ease-in-out infinite;
